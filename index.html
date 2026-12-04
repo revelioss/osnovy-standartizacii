@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы стандартизации — Учебный портал для студентов | Мейрманова А.Б.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter в эстетике Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+                    },
+                    colors: {
+                        appleBg: '#FFFFFF',
+                        appleSurface: '#F5F5F7',
+                        appleSurfaceHover: '#EBEBF0',
+                        appleText: '#1D1D1F',
+                        appleSecondary: '#6E6E73',
+                        appleBlue: '#0071E3',
+                        appleBlueHover: '#0077ED',
+                    },
+                    boxShadow: {
+                        'apple-sm': '0 2px 12px rgba(0, 0, 0, 0.04)',
+                        'apple-md': '0 10px 30px rgba(0, 0, 0, 0.06)',
+                        'apple-lg': '0 24px 56px rgba(0, 0, 0, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .frosted-nav {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        .apple-card {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .apple-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(16px) scale(0.988); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalAppear 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="selection:bg-appleBlue selection:text-white">
+
+    <!-- =====================================================================
+         1. ВЕРХНЯЯ НАВИГАЦИЯ (STICKY GLASS HEADER)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 frosted-nav border-b border-black/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Логотип курса -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-appleText text-white flex items-center justify-center group-hover:bg-appleBlue transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-sm sm:text-base font-semibold tracking-tight text-appleText block leading-none">
+                            Основы стандартизации
+                        </span>
+                        <span class="text-[11px] text-appleSecondary block mt-0.5">
+                            КЭБП КарУ Казпотребсоюза
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Навигация -->
+                <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-appleSecondary">
+                    <a href="#topics" class="hover:text-appleText transition-colors">Конспекты (18 тем)</a>
+                    <a href="#cheatsheet" class="hover:text-appleText transition-colors">Шпаргалка к экзамену</a>
+                    <a href="#grading" class="hover:text-appleText transition-colors">Оценка и правила</a>
+                    <a href="#exam-trainer" class="hover:text-appleText transition-colors">Вопросы к зачёту</a>
+                </nav>
+
+                <!-- Прогресс-бар студента -->
+                <div class="flex items-center gap-3 bg-appleSurface px-3.5 py-1.5 rounded-full border border-black/[0.06]">
+                    <div class="text-right">
+                        <span class="text-[11px] font-medium text-appleSecondary block leading-none">Прогресс курса</span>
+                        <span id="header-progress-text" class="text-xs font-semibold text-appleText">0 из 18 тем</span>
+                    </div>
+                    <div class="w-16 sm:w-24 h-2 bg-black/[0.08] rounded-full overflow-hidden">
+                        <div id="header-progress-bar" class="h-full bg-appleBlue rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. ГЛАВНЫЙ ЭКРАН (HERO) + BENTO-СЕТКА ДЛЯ СТУДЕНТА
+        ====================================================================== -->
+        <section class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-appleSurface border border-black/[0.06] text-xs font-medium text-appleSecondary mb-5">
+                    <span class="w-2 h-2 rounded-full bg-appleBlue"></span>
+                    Специальность 10130300 «Организация питания» • Повар / Технолог
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-appleText leading-[1.08] mb-5">
+                    Основы стандартизации и сертификации
+                </h1>
+                <p class="text-base sm:text-xl text-appleSecondary font-normal leading-relaxed max-w-3xl mx-auto mb-8">
+                    Полный интерактивный конспект, разбор законов Республики Казахстан, практические кейсы для поваров и технологов и тренажёр подготовки к экзамену для студентов групп <span class="text-appleText font-medium">ОП-22, ОП-26-4т</span>.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="#topics" class="px-7 py-3.5 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white text-sm font-medium transition-all shadow-apple-sm">
+                        Открыть 18 тем конспекта
+                    </a>
+                    <a href="#cheatsheet" class="px-7 py-3.5 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-appleText text-sm font-medium border border-black/[0.06] transition-all">
+                        Шпаргалка к экзамену
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bento-сетка из 3 карточек для студента -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <!-- Карточка 1: Преподаватель и консультации -->
+                <div class="md:col-span-5 bg-appleSurface rounded-[24px] p-7 border border-black/[0.06] flex flex-col justify-between apple-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white text-xs font-semibold text-appleBlue border border-black/[0.06]">
+                                Преподаватель дисциплины
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.06] flex items-center justify-center text-appleBlue">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h2 class="text-2xl font-semibold tracking-tight text-appleText mb-1.5">
+                            Мейрманова Анар Бекетовна
+                        </h2>
+                        <p class="text-sm text-appleSecondary leading-relaxed mb-5">
+                            Педагог, магистр Колледжа экономики, бизнеса и права Карагандинского университета Казпотребсоюза. Консультации и приём отработок по графику П(Ц)К.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-black/[0.08] space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2.5 text-appleText">
+                            <svg class="w-4 h-4 text-appleBlue shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                            </svg>
+                            <a href="tel:+77212441641" class="font-medium hover:text-appleBlue transition-colors">8 (7212) 44-16-41</a>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-appleText">
+                            <svg class="w-4 h-4 text-appleBlue shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                            </svg>
+                            <a href="mailto:anara-31@mail.ru" class="font-medium hover:text-appleBlue transition-colors">anara-31@mail.ru</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Объём курса и контрольные точки -->
+                <div class="md:col-span-4 bg-appleSurface rounded-[24px] p-7 border border-black/[0.06] flex flex-col justify-between apple-card">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-semibold text-appleText border border-black/[0.06] mb-4">
+                            Структура и контроль
+                        </span>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-4xl font-semibold tracking-tight text-appleText">36 часов</span>
+                            <span class="text-sm font-medium text-appleBlue">/ 1,5 кредита</span>
+                        </div>
+                        <p class="text-sm text-appleSecondary leading-relaxed mb-5">
+                            18 практико-ориентированных тем, разделённых на 4 модуля результатов обучения (<b class="text-appleText">РО 2.1 – РО 2.4</b>).
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-black/[0.08] space-y-2 text-xs text-appleSecondary">
+                        <div class="flex items-center justify-between">
+                            <span>Рубежный контроль №1:</span>
+                            <span class="font-semibold text-appleText">7-я неделя (тест)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Рубежный контроль №2:</span>
+                            <span class="font-semibold text-appleText">14-я неделя (тест)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Итоговая аттестация:</span>
+                            <span class="font-semibold text-appleBlue">Зачёт (35 вопросов)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Главная компетенция ПК 5 -->
+                <div class="md:col-span-3 bg-appleText text-white rounded-[24px] p-7 flex flex-col justify-between apple-card">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-white/90 mb-4">
+                            Компетенция ПК 5
+                        </span>
+                        <h3 class="text-lg font-semibold leading-snug mb-3">
+                            Контроль качества продукции и сырья
+                        </h3>
+                        <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                            После изучения курса ты научишься проверять сертификаты и декларации на продукты, работать со сборниками рецептур, ГОСТ, СТ РК и техническими регламентами ЕАЭС.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-5 text-xs text-white/70">
+                        Квалификации: <span class="text-white font-medium">3W10130302 Повар</span>, <span class="text-white font-medium">4S10130303 Технолог</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. КАТАЛОГ «18 ТЕМ КУРСА: ТЕОРИЯ, КОНСПЕКТ И ПРАКТИКА»
+        ====================================================================== -->
+        <section id="topics" class="py-16 sm:py-24 bg-appleSurface/70 border-y border-black/[0.08]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Интерактивный учебник</span>
+                        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-appleText mt-1">
+                            18 тем курса: теория, конспект и практика
+                        </h2>
+                        <p class="text-sm sm:text-base text-appleSecondary mt-2 max-w-2xl">
+                            Выбери любую тему, чтобы изучить теорию с примерами из общепита, записать термины к экзамену, решить практический кейс и пройти мини-тест.
+                        </p>
+                    </div>
+
+                    <!-- Поиск по темам и терминам -->
+                    <div class="relative w-full lg:w-80">
+                        <svg class="w-4 h-4 text-appleSecondary absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="topic-search"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Поиск: ГОСТ, ИСО, метрология, ХАССП..." 
+                            class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white border border-black/[0.08] text-sm text-appleText placeholder-appleSecondary focus:outline-none focus:border-appleBlue focus:ring-2 focus:ring-appleBlue/15 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Фильтры по модулям РО 2.1 – РО 2.4 -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+                    <button onclick="setModuleFilter('all')" data-mod="all" class="mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-appleText text-white transition-all">
+                        Все темы (18)
+                    </button>
+                    <button onclick="setModuleFilter('RO21')" data-mod="RO21" class="mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-appleSecondary hover:text-appleText border border-black/[0.08] transition-all">
+                        РО 2.1 • Основы и методы (Темы 1–4)
+                    </button>
+                    <button onclick="setModuleFilter('RO22')" data-mod="RO22" class="mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-appleSecondary hover:text-appleText border border-black/[0.08] transition-all">
+                        РО 2.2 • Законы РК и ISO (Темы 5–8)
+                    </button>
+                    <button onclick="setModuleFilter('RO23')" data-mod="RO23" class="mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-appleSecondary hover:text-appleText border border-black/[0.08] transition-all">
+                        РО 2.3 • Сертификация и ТР (Темы 9–12)
+                    </button>
+                    <button onclick="setModuleFilter('RO24')" data-mod="RO24" class="mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-appleSecondary hover:text-appleText border border-black/[0.08] transition-all">
+                        РО 2.4 • СМК и метрология (Темы 13–18)
+                    </button>
+                </div>
+
+                <!-- Сетка 18 карточек -->
+                <div id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточки рендерятся из JS -->
+                </div>
+
+                <!-- Сообщение при пустом поиске -->
+                <div id="topics-empty" class="hidden text-center py-16 bg-white rounded-[24px] border border-black/[0.08]">
+                    <p class="text-lg font-semibold text-appleText">По вашему запросу темы не найдены</p>
+                    <p class="text-sm text-appleSecondary mt-1 mb-5">Попробуйте ввести другое ключевое слово или сбросить фильтр</p>
+                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-appleBlue text-white text-xs font-medium">
+                        Показать все 18 тем
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. ИНТЕРАКТИВНАЯ ШПАРГАЛКА К ЭКЗАМЕНУ (КЛЮЧЕВЫЕ ЗАКОНЫ И ТЕРМИНЫ)
+        ====================================================================== -->
+        <section id="cheatsheet" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Быстрое повторение перед зачётом</span>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-appleText mt-1">
+                    Интерактивная шпаргалка к экзамену
+                </h2>
+                <p class="text-sm sm:text-base text-appleSecondary mt-2">
+                    Самые важные законы РК, категории стандартов, отличия сертификата от декларации и базовые единицы СИ в удобных карточках.
+                </p>
+            </div>
+
+            <!-- Вкладки шпаргалки -->
+            <div class="flex flex-wrap gap-2 bg-appleSurface p-1.5 rounded-2xl border border-black/[0.06] mb-8 w-fit">
+                <button onclick="renderCheatTab('laws')" data-cheat="laws" class="cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white text-appleText shadow-apple-sm transition-all">
+                    3 главных закона РК
+                </button>
+                <button onclick="renderCheatTab('standards')" data-cheat="standards" class="cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-appleSecondary hover:text-appleText transition-all">
+                    Категории стандартов (СТ РК, ГОСТ, ISO)
+                </button>
+                <button onclick="renderCheatTab('conformity')" data-cheat="conformity" class="cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-appleSecondary hover:text-appleText transition-all">
+                    Сертификат vs Декларация vs СГР
+                </button>
+                <button onclick="renderCheatTab('qms_si')" data-cheat="qms_si" class="cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-appleSecondary hover:text-appleText transition-all">
+                    7 принципов СМК и единицы СИ
+                </button>
+            </div>
+
+            <!-- Контент выбранной вкладки шпаргалки -->
+            <div id="cheatsheet-content" class="bg-appleSurface rounded-[24px] p-6 sm:p-8 border border-black/[0.06]">
+                <!-- Заполняется скриптом -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. СИСТЕМА ОЦЕНИВАНИЯ, ПРАВИЛА КУРСА И ЛИТЕРАТУРА
+        ====================================================================== -->
+        <section id="grading" class="py-16 sm:py-24 bg-appleSurface/70 border-y border-black/[0.08]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Успеваемость и требования</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-appleText mt-1">
+                        Система оценивания, правила курса и литература
+                    </h2>
+                    <p class="text-sm sm:text-base text-appleSecondary mt-2">
+                        Как формируется итоговая оценка по балльно-рейтинговой буквенной системе и что нужно знать для допуска к зачёту.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Таблица оценок (7 колонок) -->
+                    <div class="lg:col-span-7 bg-white rounded-[24px] border border-black/[0.08] overflow-hidden shadow-apple-sm">
+                        <div class="px-6 py-4 border-b border-black/[0.08] flex items-center justify-between">
+                            <h3 class="text-base font-semibold text-appleText">Балльно-рейтинговая буквенная шкала</h3>
+                            <span class="text-xs text-appleSecondary">ТиПО РК</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-appleSurface text-appleSecondary font-semibold border-b border-black/[0.08]">
+                                        <th class="py-3 px-4">Оценка</th>
+                                        <th class="py-3 px-3">Балл</th>
+                                        <th class="py-3 px-3">%</th>
+                                        <th class="py-3 px-4">За что ставится студенту</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-black/[0.06]">
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-bold text-emerald-600">A / A-</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">4,00 / 3,67</td>
+                                        <td class="py-2.5 px-3 font-medium">90–100%</td>
+                                        <td class="py-2.5 px-4 text-appleSecondary">Отлично: творческое осмысление, самостоятельное применение норм СТ РК и ИСО, выявление рисков в производстве.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-bold text-appleBlue">B+ / B</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">3,33 / 3,00</td>
+                                        <td class="py-2.5 px-3 font-medium">80–89%</td>
+                                        <td class="py-2.5 px-4 text-appleSecondary">Хорошо: свободное оперирование материалом в стандартных и нестандартных ситуациях, сопоставление данных.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-bold text-appleBlue">B- / C+</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">2,67 / 2,33</td>
+                                        <td class="py-2.5 px-3 font-medium">70–79%</td>
+                                        <td class="py-2.5 px-4 text-appleSecondary">Хорошо: практическое применение знаний, активность в группе, исправление ошибок с помощью преподавателя.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-bold text-amber-600">C / C-</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">2,00 / 1,67</td>
+                                        <td class="py-2.5 px-3 font-medium">60–69%</td>
+                                        <td class="py-2.5 px-4 text-appleSecondary">Удовлетворительно: выполнение заданий по образцам, знание базовых определений, затруднения в новых кейсах.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-bold text-amber-600">D+ / D</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">1,33 / 1,00</td>
+                                        <td class="py-2.5 px-3 font-medium">50–59%</td>
+                                        <td class="py-2.5 px-4 text-appleSecondary">Удовлетворительно: воспроизведение терминов и алгоритмов под руководством преподавателя.</td>
+                                    </tr>
+                                    <tr class="bg-red-50/40">
+                                        <td class="py-2.5 px-4 font-bold text-red-600">F</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs">0,00</td>
+                                        <td class="py-2.5 px-3 font-medium">0–49%</td>
+                                        <td class="py-2.5 px-4 text-red-700">Неудовлетворительно: не освоено более половины программы дисциплины.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Правила для студентов и литература (5 колонок) -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-white rounded-[24px] p-6 border border-black/[0.08] shadow-apple-sm">
+                            <h3 class="text-base font-semibold text-appleText mb-3.5">Важные правила для студентов</h3>
+                            <ul class="space-y-3 text-xs sm:text-sm text-appleSecondary">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-blue-50 text-appleBlue font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span><b class="text-appleText">Рубежный контроль:</b> срез знаний проводится на <b class="text-appleText">7-й и 14-й неделях</b> семестра в форме тестирования.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-blue-50 text-appleBlue font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span><b class="text-appleText">Отработка пропусков:</b> пропущенные по уважительной причине занятия (по медсправке или разрешению зав. отделением) отрабатываются в полном объёме по графику П(Ц)К.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-blue-50 text-appleBlue font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span><b class="text-appleText">Правила пересдачи:</b> при получении оценки «F» пересдача зачёта допускается не более одного раза с письменного разрешения заведующего отделением.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-blue-50 text-appleBlue font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                    <span><b class="text-appleText">Учебная дисциплина:</b> посещение занятий без опозданий, в деловой форме одежды и с отключённым звуком телефона.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-[24px] p-6 border border-black/[0.08] shadow-apple-sm">
+                            <h3 class="text-base font-semibold text-appleText mb-3">Рекомендуемая литература</h3>
+                            <ul class="space-y-2 text-xs text-appleSecondary leading-relaxed">
+                                <li>• <b class="text-appleText">Закон РК «О стандартизации»</b> от 27.12.2021 г. № 183-VI ЗРК.</li>
+                                <li>• <b class="text-appleText">Закон РК «О техническом регулировании»</b> от 30.12.2020 г. № 396-VI ЗРК.</li>
+                                <li>• <b class="text-appleText">Закон РК «Об обеспечении единства измерений»</b> от 07.06.2000 г. № 53-II.</li>
+                                <li>• <b class="text-appleText">Шаккалиев А.А., Канаев А.Т., Альчиканова А.Т.</b> Стандартизация: Учебник. — Астана: КазИнСт, 2019. — 230 с.</li>
+                                <li>• <b class="text-appleText">Погорелова О.В.</b> Методическое пособие «Стандартизация продукции», КЭУК, 2011.</li>
+                                <li>• <b class="text-appleText">Хайруллова М.Ш.</b> Методическое пособие «Сертификация продукции», КЭУК, 2012.</li>
+                                <li>• <b class="text-appleText">Здобнов А.И., Цыганенко В.А.</b> Сборники рецептур блюд и кулинарных изделий для предприятий общественного питания.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. ТРЕНАЖЁР ВОПРОСОВ К ЗАЧЁТУ (35 ЭКЗАМЕНАЦИОННЫХ ВОПРОСОВ ПО ПМ 5)
+        ====================================================================== -->
+        <section id="exam-trainer" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Подготовка к зачёту • ПМ 5</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-appleText mt-1">
+                        Тренажёр вопросов к зачёту (35 вопросов)
+                    </h2>
+                    <p class="text-sm sm:text-base text-appleSecondary mt-2">
+                        Нажми на любой вопрос, чтобы открыть готовый ответ-шпаргалку, и отмечай вопросы статусом «Знаю» или «Повторить».
+                    </p>
+                </div>
+                <div class="px-4 py-2 rounded-full bg-appleSurface border border-black/[0.06] text-xs font-semibold text-appleText shrink-0">
+                    Выучено вопросов: <span id="exam-known-count" class="text-appleBlue">0</span> / 35
+                </div>
+            </div>
+
+            <!-- Фильтр тренажёра -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-appleSecondary absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        oninput="filterExamList(this.value)"
+                        placeholder="Найти вопрос к зачёту..." 
+                        class="w-full pl-11 pr-4 py-2.5 rounded-full bg-appleSurface border border-black/[0.06] text-sm text-appleText placeholder-appleSecondary focus:outline-none focus:bg-white focus:border-appleBlue transition-all"
+                    >
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="setExamStatusFilter('all')" data-ef="all" class="ef-btn px-4 py-2 rounded-full text-xs font-medium bg-appleText text-white">Все (35)</button>
+                    <button onclick="setExamStatusFilter('repeat')" data-ef="repeat" class="ef-btn px-4 py-2 rounded-full text-xs font-medium bg-appleSurface text-appleSecondary border border-black/[0.06]">Повторить</button>
+                    <button onclick="setExamStatusFilter('known')" data-ef="known" class="ef-btn px-4 py-2 rounded-full text-xs font-medium bg-appleSurface text-appleSecondary border border-black/[0.06]">Знаю</button>
+                </div>
+            </div>
+
+            <!-- Аккордеон 35 вопросов -->
+            <div id="exam-accordion" class="space-y-2.5">
+                <!-- Генерируется в JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         7. ФУТЕР
+    ====================================================================== -->
+    <footer class="border-t border-black/[0.08] bg-appleSurface py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <p class="text-sm font-semibold text-appleText">
+                    Колледж экономики, бизнеса и права Карагандинского университета Казпотребсоюза
+                </p>
+                <p class="text-xs text-appleSecondary mt-1">
+                    Учебный портал по дисциплине «Основы стандартизации» • Преподаватель: <span class="text-appleText font-medium">Мейрманова Анар Бекетовна</span>
+                </p>
+            </div>
+            <div class="text-xs text-appleSecondary md:text-right">
+                <p>Специальность 10130300 «Организация питания» • Группы ОП-22, ОП-26-4т</p>
+                <p class="mt-0.5">Караганда — 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         8. МОДАЛЬНОЕ ОКНО: ИНТЕРАКТИВНЫЙ УЧЕБНИК И КОНСПЕКТ ПО ТЕМЕ
+    ====================================================================== -->
+    <div id="lesson-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/45 backdrop-blur-sm p-3 sm:p-6" onclick="if(event.target === this) closeModal()">
+        <div class="max-w-4xl mx-auto my-3 sm:my-8 bg-white rounded-[28px] shadow-apple-lg border border-black/[0.08] overflow-hidden animate-modal">
+            <!-- Липкая шапка модального окна -->
+            <div class="sticky top-0 z-20 frosted-nav border-b border-black/[0.08] px-5 sm:px-7 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full bg-appleBlue text-white text-xs font-semibold">Тема 1</span>
+                    <span id="modal-module" class="text-xs font-medium text-appleSecondary hidden sm:inline">Модуль РО 2.1</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchModalLesson(-1)" id="modal-prev-btn" class="px-3 py-1.5 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-xs font-medium text-appleText disabled:opacity-35 transition-colors">
+                        ← Предыдущая
+                    </button>
+                    <button onclick="switchModalLesson(1)" id="modal-next-btn" class="px-3 py-1.5 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-xs font-medium text-appleText disabled:opacity-35 transition-colors">
+                        Следующая →
+                    </button>
+                    <button onclick="closeModal()" aria-label="Закрыть" class="w-8 h-8 rounded-full bg-appleSurface hover:bg-appleSurfaceHover flex items-center justify-center text-appleText ml-1 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Обложка темы -->
+            <div class="relative h-52 sm:h-64 bg-appleSurface overflow-hidden">
+                <img id="modal-img" src="" alt="Иллюстрация темы" onerror="applyFallbackSvg(this, 1)" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-end p-6 sm:p-8">
+                    <div class="text-white">
+                        <p id="modal-sub" class="text-xs text-white/80 mb-1">Конспект для студентов • 2 академических часа</p>
+                        <h2 id="modal-title" class="text-xl sm:text-3xl font-semibold tracking-tight leading-snug">
+                            Название темы
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контент учебника по теме -->
+            <div id="modal-body" class="p-6 sm:p-8 space-y-8">
+                <!-- Динамически заполняется JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. БАЗА УЧЕБНЫХ МАТЕРИАЛОВ ПО ВСЕМ 18 ТЕМАМ ДЛЯ СТУДЕНТОВ
+        // =========================================================================
+        const COURSE_TOPICS = [
+            {
+                id: 1,
+                module: 'RO21',
+                moduleName: 'РО 2.1 • Основы и методы стандартизации',
+                title: 'Введение в стандартизацию. Основные понятия и определения',
+                summary: 'Что такое стандартизация, стандарт и нормативный документ. Зачем повару и технологу знать стандарты.',
+                image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Стандартизация</b> — это деятельность, направленная на достижение оптимальной степени упорядочения в определённой области посредством установления положений для всеобщего и многократного использования в отношении реально существующих или потенциальных задач.',
+                    '<b>Стандарт</b> — это документ, который в целях добровольного многократного использования устанавливает правила, общие принципы или характеристики к объектам стандартизации (продукции, процессам производства, услугам). Важно помнить: стандарт разрабатывается на основе консенсуса заинтересованных сторон и утверждается признанным органом.',
+                    '<b>Нормативный документ</b> — более широкое понятие, охватывающее стандарты, технические регламенты, своды правил и санитарные нормы. В общественном питании базовыми документами являются <i>Сборники рецептур блюд и кулинарных изделий</i>, <i>Технико-технологические карты (ТТК)</i>, государственные стандарты (ГОСТ) и национальные стандарты (СТ РК).',
+                    '<b>Пример из практики повара и технолога:</b> Благодаря стандартизации котлета «Пожарская» или борщ, приготовленные в разных столовых Караганды по единой рецептуре, имеют строго определённую массу нетто, норму закладки сырья, температуру подачи (не ниже +65 °C для первых и вторых блюд) и показатели безопасности.'
+                ],
+                remember: [
+                    { term: 'Стандартизация', desc: 'Деятельность по установлению правил и характеристик для добровольного многократного применения с целью упорядочения.' },
+                    { term: 'Консенсус', desc: 'Общее согласие всех заинтересованных сторон при отсутствии возражений по существенным вопросам.' },
+                    { term: 'Объект стандартизации', desc: 'Продукция (блюдо, полуфабрикат), процесс (технология приготовления) или услуга (обслуживание гостей).' }
+                ],
+                practice: {
+                    task: 'На предприятии общественного питания поступила партия пшеничной муки высшего сорта и картофеля. Технолог сверяет качество сырья с нормативными документами и оформляет ТТК на новое фирменное блюдо «Жаркое по-карагандински». Определите, что в данной ситуации является объектом стандартизации, а какие документы относятся к нормативным.',
+                    solution: '<b>Образец решения:</b><br>1. <i>Объекты стандартизации:</i> продовольственное сырьё (мука, картофель), готовое кулинарное изделие («Жаркое по-карагандински») и технологический процесс его приготовления.<br>2. <i>Нормативные документы:</i> межгосударственный стандарт ГОСТ 26574-2017 на пшеничную хлебопекарную муку, ГОСТ на свежий картофель и Технико-технологическая карта (ТТК) предприятия.'
+                },
+                quiz: [
+                    {
+                        q: 'Какой главный признак отличает стандарт от технического регламента?',
+                        options: ['Стандарт применяется на добровольной основе, а технический регламент обязателен', 'Стандарт всегда действует только 1 месяц', 'Стандарт разрабатывается только для импортных товаров'],
+                        correct: 0,
+                        explanation: 'Согласно законодательству РК, стандарты применяются добровольно (если на них нет прямой ссылки в законе или договоре), а технические регламенты устанавливают обязательные требования безопасности.'
+                    },
+                    {
+                        q: 'Что означает термин «консенсус» при разработке стандарта?',
+                        options: ['Единоличное решение директора предприятия', 'Общее согласие заинтересованных сторон при отсутствии существенных возражений', 'Запрет на изменение рецептуры'],
+                        correct: 1,
+                        explanation: 'Консенсус обеспечивает баланс интересов производителей, потребителей, научных организаций и государства.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                module: 'RO21',
+                moduleName: 'РО 2.1 • Основы и методы стандартизации',
+                title: 'Методологическая основа стандартизации',
+                summary: 'Главные цели, задачи, направления развития и уровни охвата стандартизации.',
+                image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Методологическая основа стандартизации</b> представляет собой систему научно обоснованных принципов, методов и уровней упорядочения производства. Главная цель стандартизации — повышение конкурентоспособности отечественной продукции, обеспечение безопасности жизни и здоровья граждан, защита окружающей среды и устранение технических барьеров в торговле.',
+                    '<b>Основные направления развития стандартизации:</b><br>1) <i>Опережающая стандартизация</i> — установление повышенных норм и требований к качеству продукции, которые будут достигнуты в ближайшем будущем.<br>2) <i>Комплексная стандартизация</i> — взаимоувязанное установление требований ко всем элементам цепочки: от сырья, тары и оборудования до готового блюда и условий его хранения.<br>3) <i>Гармонизация стандартов</i> — приведение национальных стандартов Казахстана (СТ РК) в соответствие с международными стандартами (ISO, Codex Alimentarius).',
+                    '<b>Уровни стандартизации по географическому охвату:</b><br>• <i>Международная</i> (участие открыто для органов всех стран мира — ISO, IEC);<br>• <i>Региональная</i> (страны одного географического региона — CEN в Европе, МГС в СНГ);<br>• <i>Национальная</i> (в пределах одного государства — СТ РК в Казахстане);<br>• <i>Стандартизация организаций</i> (внутри одного предприятия или ресторанной сети).'
+                ],
+                remember: [
+                    { term: 'Комплексная стандартизация', desc: 'Одновременное установление требований ко всем взаимосвязанным факторам: сырьё → оборудование → упаковка → готовое блюдо.' },
+                    { term: 'Опережающая стандартизация', desc: 'Установление перспективных повышенных требований, опережающих уже достигнутый на практике уровень.' },
+                    { term: '4 уровня охвата', desc: 'Международный → Региональный / Межгосударственный → Национальный → Стандарты организаций.' }
+                ],
+                practice: {
+                    task: 'При открытии кондитерского цеха технолог решил внедрить стандарты сразу на муку и масло, на точность работы тестомесильных машин, на температурный режим выпечки и на картонную упаковку для тортов. Какое направление стандартизации применил технолог и почему?',
+                    solution: '<b>Образец решения:</b><br>Технолог применил <b>комплексную стандартизацию</b>, так как качество готового торта невозможно гарантировать без одновременного нормирования сырья, технологического оборудования, режимов приготовления и упаковочных материалов.'
+                },
+                quiz: [
+                    {
+                        q: 'Как называется стандартизация, при которой требования увязываются по всей цепочке «сырьё — производство — упаковка — готовый продукт»?',
+                        options: ['Комплексная стандартизация', 'Симплификация', 'Селекция'],
+                        correct: 0,
+                        explanation: 'Комплексная стандартизация охватывает как сам объект, так и все материальные и технологические элементы, влияющие на его качество.'
+                    },
+                    {
+                        q: 'К какому уровню относится национальный стандарт Республики Казахстан (СТ РК)?',
+                        options: ['Международный', 'Национальный', 'Межгосударственный'],
+                        correct: 1,
+                        explanation: 'СТ РК является национальным стандартом, действующим на территории Республики Казахстан.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                module: 'RO21',
+                moduleName: 'РО 2.1 • Основы и методы стандартизации',
+                title: 'Органы и службы стандартизации РК. Принципы стандартизации',
+                summary: 'Государственная система стандартизации РК, функции КТРМ и КазСтандарта, классификация объектов и правовые принципы.',
+                image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Государственная система стандартизации (ГСС) РК</b> включает уполномоченный орган, Национальный орган по стандартизации, технические комитеты (ТК) и службы стандартизации на предприятиях.',
+                    '<b>Ключевые органы в Республике Казахстан:</b><br>• <i>Комитет технического регулирования и метрологии (КТРМ)</i> Министерства торговли и интеграции РК — осуществляет государственную политику и государственный контроль в сфере технического регулирования и метрологии.<br>• <i>РГП «Казахстанский институт стандартизации и метрологии» (КазСтандарт)</i> — выполняет функции Национального органа по стандартизации: организует разработку, экспертизу, утверждение национальных стандартов (СТ РК) и ведёт Единый государственный фонд нормативных технических документов.<br>• <i>Технические комитеты по стандартизации (ТК)</i> — объединяют экспертов, технологов и учёных по конкретным отраслям (например, ТК по пищевой и перерабатывающей промышленности).',
+                    '<b>Классификация объектов стандартизации:</b><br>1) <i>Продукция</i> — результат деятельности в материально-вещественной форме (полуфабрикаты, кулинарные изделия, напитки).<br>2) <i>Процесс</i> — совокупность взаимосвязанных действий по преобразованию сырья в готовый продукт (тепловая обработка, шоковая заморозка).<br>3) <i>Услуга</i> — результат взаимодействия исполнителя и потребителя (услуга питания в ресторане, кейтеринг, доставка блюд).',
+                    '<b>Правовые принципы стандартизации в РК:</b> добровольность применения стандартов, консенсус, открытость и прозрачность разработки, гармонизация с международными нормами, недопустимость создания препятствий для торговли.'
+                ],
+                remember: [
+                    { term: 'КазСтандарт', desc: 'РГП «Казахстанский институт стандартизации и метрологии» — Национальный орган по стандартизации РК, утверждающий СТ РК.' },
+                    { term: 'КТРМ МТИ РК', desc: 'Комитет технического регулирования и метрологии — государственный орган контроля и надзора.' },
+                    { term: 'Три группы объектов', desc: 'Продукция (материальный товар), Процесс (технология) и Услуга (деятельность по обслуживанию).' }
+                ],
+                practice: {
+                    task: 'Распределите по трём группам объектов стандартизации (Продукция / Процесс / Услуга) следующие элементы работы ресторана: 1) охлаждённый мясной полуфабрикат «Азу»; 2) пастеризация молока при температуре +76 °C; 3) обслуживание посетителей по типу «шведский стол»; 4) пирожное «Наполеон».',
+                    solution: '<b>Образец решения:</b><br>• <i>Продукция:</i> 1) охлаждённый мясной полуфабрикат «Азу»; 4) пирожное «Наполеон».<br>• <i>Процесс:</i> 2) пастеризация молока при +76 °C.<br>• <i>Услуга:</i> 3) обслуживание посетителей по типу «шведский стол».'
+                },
+                quiz: [
+                    {
+                        q: 'Какой орган в Республике Казахстан утверждает национальные стандарты (СТ РК)?',
+                        options: ['Национальный орган по стандартизации (РГП «КазСтандарт»)', 'Любое частное кафе', 'Налоговый комитет'],
+                        correct: 0,
+                        explanation: 'РГП «КазСтандарт» является Национальным органом по стандартизации РК и утверждает национальные стандарты.'
+                    },
+                    {
+                        q: 'К какой группе объектов стандартизации относится кейтеринг (выездное ресторанное обслуживание)?',
+                        options: ['Продукция', 'Услуга', 'Средство измерений'],
+                        correct: 1,
+                        explanation: 'Кейтеринг и организация питания в зале относятся к услугам общественного питания.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                module: 'RO21',
+                moduleName: 'РО 2.1 • Основы и методы стандартизации',
+                title: 'Методы стандартизации',
+                summary: 'Систематизация, унификация, симплификация, селекция, типизация и агрегатирование на кухне и в пищевой промышленности.',
+                image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Методы стандартизации</b> — это приёмы, с помощью которых достигается упорядочение объектов. На экзамене обязательно нужно знать 5 основных методов и уметь привести примеры:',
+                    '1. <b>Систематизация</b> — научно обоснованное, последовательное классифицирование и ранжирование совокупности конкретных объектов (например, классификация всех блюд в Сборнике рецептур на холодные закуски, первые, вторые блюда, соусы, сладкие блюда и напитки).',
+                    '2. <b>Унификация</b> — приведение объектов одинакового функционального назначения к единообразию и сокращение неоправданного многообразия типоразмеров (например, использование стандартных гастроёмкостей формата GN 1/1, GN 1/2, GN 1/3, которые подходят ко всем пароконвектоматам, мармитам и холодильным столам мира).',
+                    '3. <b>Симплификация</b> (упрощение) — простое сокращение числа типов или видов изделий до количества, достаточного для удовлетворения потребностей, без их технической переработки (например, столовая оставляет в меню 4 самых востребованных вида гарнира вместо 15).',
+                    '4. <b>Селекция</b> — отбор конкретных целесообразных объектов, признанных пригодными для дальнейшего производства и применения (например, селекция твёрдых сортов пшеницы для макаронных изделий или отбор лучших штаммов закваски для кисломолочной продукции).',
+                    '5. <b>Типизация</b> — разработка и установление типовых конструктивных или технологических решений (например, типовой проект планировки горячего цеха столовой на 100 посадочных мест или типовая схема разделки говяжьей туши).'
+                ],
+                remember: [
+                    { term: 'Унификация', desc: 'Приведение к единообразию (пример: стандартные гастроёмкости GN, подходящие к разному оборудованию).' },
+                    { term: 'Симплификация', desc: 'Простое сокращение лишнего многообразия видов без их технического изменения.' },
+                    { term: 'Селекция vs Типизация', desc: 'Селекция — отбор лучших существующих образцов; Типизация — создание единого типового образца или технологического процесса.' }
+                ],
+                practice: {
+                    task: 'Определите, какой метод стандартизации использован в каждом из 4 случаев:<br>А) Все производители пищевой тары перешли на 3 стандартных объёма стеклянных банок (0,5 л, 1 л, 3 л) с единым диаметром горловины.<br>Б) Шеф-повар убрал из банкетного меню 12 редко заказываемых салатов, оставив 6 популярных.<br>В) Утверждена единая типовая технологическая схема приготовления дрожжевого теста опарным способом.<br>Г) Продукты в товароведении распределены по группам, подгруппам, видам и сортам.',
+                    solution: '<b>Образец решения:</b><br>• <b>А) Унификация</b> — приведение тары и крышек к единым взаимозаменяемым типоразмерам.<br>• <b>Б) Симплификация</b> — простое сокращение ассортимента без изменения самих рецептур.<br>• <b>В) Типизация</b> — создание единой типовой технологии.<br>• <b>Г) Систематизация</b> — последовательная классификация объектов.'
+                },
+                quiz: [
+                    {
+                        q: 'Использование единого стандарта гастроёмкостей GN 1/1 для пароконвектоматов и холодильных шкафов разных марок — это пример:',
+                        options: ['Унификации', 'Симплификации', 'Селекции'],
+                        correct: 0,
+                        explanation: 'Унификация обеспечивает взаимозаменяемость и единообразие размеров изделий одинакового назначения.'
+                    },
+                    {
+                        q: 'Чем симплификация отличается от унификации?',
+                        options: ['Симплификация — это простое сокращение числа видов без их переработки', 'Симплификация запрещена законом', 'Ничем не отличается'],
+                        correct: 0,
+                        explanation: 'При симплификации просто отбрасывают лишние позиции ассортимента, а при унификации проводят конструкторско-технологическое приведение к единому типу.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                module: 'RO22',
+                moduleName: 'РО 2.2 • Законодательная база РК и международные организации',
+                title: 'Закон РК «О стандартизации»',
+                summary: 'Закон РК № 183-VI ЗРК от 27 декабря 2021 года: цели, субъекты, Национальный план стандартизации и порядок применения документов.',
+                image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Закон Республики Казахстан «О стандартизации»</b> был принят <b>27 декабря 2021 года (№ 183-VІ ЗРК)</b> (ранее действовал Закон от 5 октября 2018 года). Он регулирует общественные отношения в сфере стандартизации и формирует правовую основу Национальной системы стандартизации РК.',
+                    '<b>Что устанавливает Закон РК «О стандартизации»:</b><br>1. <i>Чёткое разграничение</i> между обязательным техническим регулированием (безопасность) и добровольной стандартизацией (качество, конкурентоспособность, ресурсосбережение).<br>2. <i>Национальный план стандартизации</i> — ежегодно утверждаемый документ, определяющий приоритетные направления разработки новых стандартов в Казахстане.<br>3. <i>Роль Технических комитетов (ТК)</i> — разработка стандартов ведётся не чиновниками в одиночку, а профессиональным сообществом (предприятиями, технологами, ассоциациями рестораторов и пищевиков).<br>4. <i>Условия обязательности стандарта:</i> стандарт применяется добровольно, НО становится обязательным, если:<br>— на него дана прямая ссылка в нормативном правовом акте или техническом регламенте;<br>— производитель сам указал обозначение стандарта (например, «СТ РК ...» или «ГОСТ ...») на этикетке продукта или в договоре поставки.',
+                    '<b>Практический вывод для технолога общепита:</b> Если на упаковке полуфабриката или в меню указано «изготовлено по ГОСТ...», предприятие обязано строго соблюдать все требования этого ГОСТа, иначе это будет нарушением прав потребителей.'
+                ],
+                remember: [
+                    { term: 'Дата и номер Закона', desc: 'Закон РК «О стандартизации» от 27 декабря 2021 года № 183-VІ ЗРК.' },
+                    { term: 'Когда стандарт обязателен?', desc: '1) При прямой ссылке в законе/ТР; 2) Если производитель сам сослался на стандарт в маркировке или договоре.' },
+                    { term: 'Единый госфонд НТД', desc: 'Официальный информационный ресурс, где хранятся эталонные тексты всех действующих стандартов РК.' }
+                ],
+                practice: {
+                    task: 'Пекарня в Караганде выпускает хлеб «Бородинский». Стандарты в РК применяются добровольно, но на упаковке хлеба пекарня напечатала: «Изготовлено в соответствии с ГОСТ 31807-2018». При проверке выяснилось, что влажность и кислотность мякиша не соответствуют этому ГОСТу. Нарушила ли пекарня Закон РК «О стандартизации»?',
+                    solution: '<b>Образец решения:</b><br>Да, нарушила. Согласно Закону РК «О стандартизации», если изготовитель в маркировке продукции или сопроводительной документации заявил о соответствии продукции конкретному стандарту, соблюдение требований этого стандарта становится для него <b>обязательным</b>.'
+                },
+                quiz: [
+                    {
+                        q: 'Когда был принят действующий Закон Республики Казахстан «О стандартизации»?',
+                        options: ['27 декабря 2021 года (№ 183-VI ЗРК)', '1 января 1995 года', '15 мая 2010 года'],
+                        correct: 0,
+                        explanation: 'Закон РК «О стандартизации» № 183-VI ЗРК подписан 27 декабря 2021 года.'
+                    },
+                    {
+                        q: 'Становится ли добровольный стандарт обязательным для предприятия, если оно указало его номер на этикетке своего продукта?',
+                        options: ['Да, становится обязательным', 'Нет, остаётся необязательным', 'Только по выходным дням'],
+                        correct: 0,
+                        explanation: 'Публичное заявление о соответствии стандарту в маркировке или договоре обязывает производителя соблюдать этот стандарт.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                module: 'RO22',
+                moduleName: 'РО 2.2 • Законодательная база РК и международные организации',
+                title: 'Общая характеристика стандартов разных категорий и видов',
+                summary: 'Категории документов (СТ РК, ГОСТ, ISO, СТ организации) и виды стандартов по содержанию.',
+                image: 'https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    'В Республике Казахстан применяются документы по стандартизации следующих <b>категорий</b> (по уровню утверждения):<br>1. <b>СТ РК</b> — Национальный стандарт Республики Казахстан (действует внутри РК).<br>2. <b>ГОСТ</b> — Межгосударственный стандарт, принятый Межгосударственным советом по стандартизации, метрологии и сертификации (МГС) стран СНГ.<br>3. <b>Международные стандарты (ISO, IEC)</b> и региональные стандарты (EN, стандарты ЕАЭС).<br>4. <b>СТ ТОО / СТ АО (Стандарт организации)</b> — стандарт, разрабатываемый и утверждаемый самим предприятием на создаваемую и применяемую на данном предприятии уникальную продукцию или фирменную технологию (например, авторские полуфабрикаты ресторанной сети).<br>5. <b>Рекомендации по стандартизации (Р РК)</b> и классификаторы технико-экономической информации.',
+                    'По содержанию и назначению выделяют следующие <b>виды стандартов</b>:<br>• <i>Основополагающие стандарты</i> — устанавливают общие термины, определения, условные обозначения (например, СТ РК 1.1).<br>• <i>Стандарты на продукцию и услуги</i> — содержат требования к качеству, органолептике, упаковке, маркировке, срокам годности конкретного продукта или услуги общепита.<br>• <i>Стандарты на процессы (работы)</i> — регламентируют последовательность и режимы технологических операций (хранение, транспортировка, кулинарная обработка).<br>• <i>Стандарты на методы контроля (испытаний, измерений, анализа)</i> — описывают, как правильно отобрать пробу и измерить жирность, влажность, кислотность или микробиологическую безопасность блюда.'
+                ],
+                remember: [
+                    { term: 'СТ РК vs ГОСТ', desc: 'СТ РК — национальный стандарт Казахстана; ГОСТ — межгосударственный стандарт стран СНГ.' },
+                    { term: 'Стандарт организации (СТ)', desc: 'Разрабатывается и утверждается самим предприятием на продукцию или процессы, применяемые на этом предприятии.' },
+                    { term: '4 вида стандартов', desc: 'Основополагающие; На продукцию/услуги; На процессы; На методы контроля.' }
+                ],
+                practice: {
+                    task: 'Определите категорию и вид каждого нормативного документа:<br>1) СТ РК 1010-2002 «Продукты пищевые. Информация для потребителя. Общие требования».<br>2) ГОСТ 30519-97 «Продукты пищевые. Метод выявления бактерий рода Salmonella».<br>3) Стандарт ТОО «Сарыарка-Фуд» на фирменные замороженные манты с тыквой.',
+                    solution: '<b>Образец решения:</b><br>1) <i>СТ РК 1010-2002:</i> категория — национальный стандарт РК; вид — стандарт на продукцию (требования к маркировке).<br>2) <i>ГОСТ 30519-97:</i> категория — межгосударственный стандарт; вид — стандарт на методы контроля (испытаний).<br>3) <i>Стандарт ТОО:</i> категория — стандарт организации; вид — стандарт на продукцию.'
+                },
+                quiz: [
+                    {
+                        q: 'Какой стандарт разрабатывают на продукцию, создаваемую и применяемую непосредственно на данном предприятии?',
+                        options: ['Стандарт организации (СТ)', 'Международный стандарт ISO', 'Межгосударственный стандарт ГОСТ'],
+                        correct: 0,
+                        explanation: 'Стандарт организации (СТ) утверждается руководителем предприятия для внутренних нужд или фирменной продукции.'
+                    },
+                    {
+                        q: 'К какому виду стандартов относится документ, описывающий правила лабораторного определения массовой доли жира в молоке?',
+                        options: ['Стандарт на методы контроля (испытаний)', 'Основополагающий стандарт', 'Стандарт на услуги'],
+                        correct: 0,
+                        explanation: 'Документы, регламентирующие способы проверки показателей качества, относятся к стандартам на методы контроля.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                module: 'RO22',
+                moduleName: 'РО 2.2 • Законодательная база РК и международные организации',
+                title: 'Международное сотрудничество Республики Казахстан в области стандартизации',
+                summary: 'Предпосылки сотрудничества, работа РК в МГС СНГ и Евразийском экономическом союзе (ЕАЭС).',
+                image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Предпосылки международного сотрудничества:</b> Ни одна страна мира не может развивать экономику и торговлю в изоляции. Разные национальные требования к составу продуктов, маркировке, упаковке и методам испытаний создают <i>технические барьеры в торговле</i>. Чтобы казахстанские производители могли свободно экспортировать зерно, мясо, молочную и кондитерскую продукцию за рубеж, а импортное сырьё было безопасным, Казахстан активно участвует в международной и региональной стандартизации.',
+                    '<b>Межгосударственная стандартизация (МГС СНГ):</b> В 1992 году страны СНГ подписали Соглашение о проведении согласованной политики в области стандартизации, метрологии и сертификации и создали <b>Межгосударственный совет (МГС)</b>. Именно МГС принимает межгосударственные стандарты с индексом <b>ГОСТ</b>, которые действуют сразу в нескольких странах Содружества.',
+                    '<b>Сотрудничество в рамках ЕАЭС (Евразийский экономический союз):</b> Казахстан, Россия, Беларусь, Армения и Кыргызстан сформировали единую систему технического регулирования. В ЕАЭС действуют единые <b>Технические регламенты Таможенного союза / ЕАЭС (ТР ТС / ТР ЕАЭС)</b> — например, ТР ТС 021/2011 «О безопасности пищевой продукции» и ТР ТС 022/2011 «Пищевая продукция в части её маркировки». Продукция, прошедшая проверку в одной стране ЕАЭС, свободно обращается на рынке всех пяти стран.'
+                ],
+                remember: [
+                    { term: 'МГС СНГ', desc: 'Межгосударственный совет по стандартизации, метрологии и сертификации — орган стран СНГ, принимающий стандарты ГОСТ.' },
+                    { term: 'ТР ТС 021/2011', desc: 'Главный технический регламент ЕАЭС «О безопасности пищевой продукции», обязательный для всех предприятий питания РК.' },
+                    { term: 'Гармонизация', desc: 'Устранение различий между национальными и международными стандартами для снятия барьеров в торговле.' }
+                ],
+                practice: {
+                    task: 'Кондитерская фабрика в Караганде планирует поставлять шоколадные конфеты в Россию и Кыргызстан (страны ЕАЭС). По каким документам фабрика должна подтверждать безопасность своей продукции и нужно ли ей получать отдельный сертификат в каждой из этих стран?',
+                    solution: '<b>Образец решения:</b><br>1. Фабрика подтверждает безопасность по единым техническим регламентам ЕАЭС: <b>ТР ТС 021/2011</b> («О безопасности пищевой продукции») и <b>ТР ТС 022/2011</b> (по маркировке).<br>2. Получать отдельные документы в России и Кыргызстане <b>не нужно</b>: декларация о соответствии, зарегистрированная в Казахстане по правилам ЕАЭС, действует на всей территории союза.'
+                },
+                quiz: [
+                    {
+                        q: 'Какой орган принимает межгосударственные стандарты с индексом ГОСТ в рамках СНГ?',
+                        options: ['Межгосударственный совет по стандартизации, метрологии и сертификации (МГС)', 'Всемирная торговая организация (ВТО)', 'Международная организация труда (МОТ)'],
+                        correct: 0,
+                        explanation: 'МГС СНГ координирует разработку и принятие межгосударственных стандартов ГОСТ.'
+                    },
+                    {
+                        q: 'Какой документ устанавливает единые обязательные требования безопасности к продуктам питания в Казахстане и странах ЕАЭС?',
+                        options: ['ТР ТС 021/2011 «О безопасности пищевой продукции»', 'Закон о дорожном движении', 'Устав колледжа'],
+                        correct: 0,
+                        explanation: 'ТР ТС 021/2011 является базовым техническим регламентом пищевой безопасности в ЕАЭС.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                module: 'RO22',
+                moduleName: 'РО 2.2 • Законодательная база РК и международные организации',
+                title: 'Международная организация ИСО (ISO) по стандартизации',
+                summary: 'История, структура и роль ISO, МЭК (IEC) и Комиссии «Кодекс Алиментариус» в пищевой отрасли.',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Международная организация по стандартизации — ISO (ИСО)</b> была создана в 1946 году (начала работу в 1947 г.), штаб-квартира находится в <b>Женеве (Швейцария)</b>. Название ISO происходит от греческого слова <i>isos</i> («равный»), поэтому на всех языках мира аббревиатура звучит одинаково — ISO. Республика Казахстан является полноправным членом ISO через РГП «КазСтандарт».',
+                    '<b>Как работает ISO:</b> Организация объединяет национальные органы по стандартизации более 165 стран. Разработка стандартов ведётся в <b>Технических комитетах (ТК)</b>. Стандарты ISO охватывают все отрасли техники и производства, кроме электротехники и электроники (ими занимается <b>МЭК / IEC</b> — Международная электротехническая комиссия).',
+                    '<b>Важнейшие стандарты ISO для общественного питания и пищевой промышленности:</b><br>• <i>Серия ISO 9000 (ISO 9001)</i> — Системы менеджмента качества (СМК).<br>• <i>Серия ISO 22000</i> — Системы менеджмента безопасности пищевой продукции (объединяет требования ISO 9001 и принципы <b>ХАССП / HACCP</b> — анализа рисков и критических контрольных точек).<br>• <i>Серия ISO 14000</i> — Экологический менеджмент.',
+                    '<b>Комиссия «Кодекс Алиментариус» (Codex Alimentarius):</b> Совместный орган ФАО (Продовольственная и сельскохозяйственная организация ООН) и ВОЗ (Всемирная организация здравоохранения), разрабатывающий международные пищевые стандарты, нормы гигиены, предельно допустимые уровни пестицидов и пищевых добавок.'
+                ],
+                remember: [
+                    { term: 'ISO (ИСО)', desc: 'Международная организация по стандартизации (основана в 1946/1947 гг., штаб-квартира — Женева, Швейцария).' },
+                    { term: 'ISO 22000 и ХАССП', desc: 'Международный стандарт безопасности пищевой продукции, обязательный ориентир для современных пищеблоков и ресторанов.' },
+                    { term: 'Codex Alimentarius', desc: 'Комиссия ФАО/ВОЗ по разработке международных пищевых стандартов и правил гигиены.' }
+                ],
+                practice: {
+                    task: 'Крупный комбинат школьного питания в Караганде внедряет систему управления безопасностью приготовления блюд, чтобы контролировать критические точки (температуру хранения мяса, режим жарки, санитарную обработку инвентаря). Какой международный стандарт серии ISO создан специально для этих целей?',
+                    solution: '<b>Образец решения:</b><br>Для управления безопасностью пищевой продукции создан стандарт <b>ISO 22000</b> (в Казахстане принят гармонизированный аналог <b>СТ РК ISO 22000</b>), который базируется на принципах <b>ХАССП (HACCP)</b>.'
+                },
+                quiz: [
+                    {
+                        q: 'Где расположена штаб-квартира Международной организации по стандартизации (ISO)?',
+                        options: ['В Женеве (Швейцария)', 'В Нью-Йорке (США)', 'В Токио (Япония)'],
+                        correct: 0,
+                        explanation: 'Центральный секретариат ISO находится в Женеве (Швейцария).'
+                    },
+                    {
+                        q: 'Какой стандарт ISO устанавливает требования к системам менеджмента безопасности пищевой продукции (ХАССП)?',
+                        options: ['ISO 22000', 'ISO 9000', 'ISO 3166'],
+                        correct: 0,
+                        explanation: 'ISO 22000 регулирует безопасность пищевых продуктов на всех этапах пищевой цепи.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                module: 'RO23',
+                moduleName: 'РО 2.3 • Подтверждение соответствия и сертификация',
+                title: 'Цели и принципы подтверждения соответствия. Субъекты сертификации',
+                summary: 'Оценка и подтверждение соответствия по Закону РК «О техническом регулировании», цели и 3 ключевых субъекта сертификации.',
+                image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Оценка соответствия</b> — это прямое или косвенное определение соблюдения требований, предъявляемых к объекту. <b>Подтверждение соответствия (ПС)</b> — это документальное удостоверение соответствия продукции, процессов или услуг требованиям технических регламентов, стандартов или условиям договоров.',
+                    '<b>Цели подтверждения соответствия:</b><br>1) Удостоверение безопасности продукции и услуг для жизни, здоровья людей и окружающей среды.<br>2) Содействие потребителям в компетентном выборе качественных товаров (защита от фальсификата).<br>3) Повышение конкурентоспособности отечественной продукции на внутреннем и внешнем рынках.<br>4) Создание условий для свободного перемещения товаров по территории РК и ЕАЭС.',
+                    '<b>Принципы подтверждения соответствия:</b> доступность информации о порядке проведения ПС; недопустимость принуждения к добровольной сертификации; защита имущественных интересов и коммерческой тайны заявителя; компетентность и независимость органов оценки.',
+                    '<b>Субъекты сертификации (три главные стороны процесса):</b><br>• <i>Первая сторона — Заявитель</i> (изготовитель, продавец, импортёр или предприятие общепита, подающее заявку).<br>• <i>Вторая сторона — Потребитель</i> (покупатели, торговые сети, заказчики).<br>• <i>Третья сторона — Независимые аккредитованные организации</i>: <b>Органы по подтверждению соответствия (ОПС)</b>, которые оформляют сертификаты, и <b>Испытательные лаборатории (ИЛ)</b>, проводящие анализы образцов.'
+                ],
+                remember: [
+                    { term: 'Подтверждение соответствия', desc: 'Документальное удостоверение того, что продукт или услуга отвечают требованиям техрегламентов или стандартов.' },
+                    { term: 'ОПС и ИЛ', desc: 'ОПС — Орган по подтверждению соответствия (выдаёт сертификат); ИЛ — Испытательная лаборатория (проводит испытания).' },
+                    { term: 'Третья сторона', desc: 'Независимая от изготовителя и покупателя организация, гарантирующая объективность оценки.' }
+                ],
+                practice: {
+                    task: 'Молочный завод ТОО «Нәтиже» подал заявку на проверку безопасности кефира. Специалисты независимой лаборатории проверили жирность и микробиологические показатели, после чего аккредитованный центр выдал документ. Назовите всех субъектов сертификации в этом примере (первую, вторую и третью стороны).',
+                    solution: '<b>Образец решения:</b><br>• <i>Первая сторона (заявитель/изготовитель):</i> молочный завод ТОО «Нәтиже».<br>• <i>Вторая сторона (потребители):</i> покупатели молочной продукции и магазины.<br>• <i>Третья сторона:</i> аккредитованная испытательная лаборатория (ИЛ) и орган по подтверждению соответствия (ОПС).'
+                },
+                quiz: [
+                    {
+                        q: 'Кто выступает «третьей стороной» при проведении сертификации продукции?',
+                        options: ['Независимый аккредитованный орган по подтверждению соответствия (ОПС) и лаборатория (ИЛ)', 'Сам директор завода-изготовителя', 'Оптовый покупатель'],
+                        correct: 0,
+                        explanation: 'Третья сторона должна быть полностью независимой как от производителя (первой стороны), так и от потребителя (второй стороны).'
+                    },
+                    {
+                        q: 'Какой документ подтверждает результаты лабораторных анализов образца пищевой продукции?',
+                        options: ['Протокол испытаний', 'Счёт-фактура', 'Накладная на отпуск со склада'],
+                        correct: 0,
+                        explanation: 'Испытательная лаборатория оформляет официальный протокол испытаний с фактическими показателями образца.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                module: 'RO23',
+                moduleName: 'РО 2.3 • Подтверждение соответствия и сертификация',
+                title: 'Обязательная и добровольная сертификация. Декларирование соответствия',
+                summary: 'Различия между обязательной сертификацией, декларированием соответствия, СГР и добровольной сертификацией.',
+                image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    'В Казахстане и странах ЕАЭС подтверждение соответствия делится на <b>обязательное</b> и <b>добровольное</b>.',
+                    '<b>1. Обязательное подтверждение соответствия</b> проводится только в случаях, установленных техническими регламентами, и имеет две формы:<br>• <b>Обязательная сертификация:</b> ответственность за безопасность разделяют изготовитель и ОПС. Орган по подтверждению соответствия сам отбирает образцы, организует испытания в лаборатории, анализирует состояние производства и выдаёт <b>Сертификат соответствия</b> на бланке строгой отчётности.<br>• <b>Декларирование соответствия:</b> основная форма для большинства продуктов питания в ЕАЭС! Изготовитель или импортёр сам собирает доказательства (протоколы испытаний), заполняет <b>Декларацию о соответствии</b> и регистрирует её в Едином реестре. Всю ответственность за достоверность сведений несёт сам заявитель.',
+                    '<b>2. Свидетельство о государственной регистрации (СГР):</b> оформляется на специализированную пищевую продукцию (детское питание, спортивное питание, БАДы, лечебно-столовая минеральная вода) и продукцию нового вида.',
+                    '<b>3. Добровольная сертификация:</b> проводится по инициативе предприятия (например, сертификат «Халяль», «Органик», сертификат на услуги ресторана) для укрепления доверия клиентов и участия в тендерах.',
+                    '<b>Единый знак обращения продукции на рынке ЕАЭС — «ЕАС» (Eurasian Conformity):</b> наносится на каждую единицу товара или упаковку только после прохождения обязательного подтверждения соответствия.'
+                ],
+                remember: [
+                    { term: 'Декларация о соответствии', desc: 'Основной обязательный документ для продуктов питания в ЕАЭС; оформляется заявителем на основе доказательств.' },
+                    { term: 'СГР', desc: 'Свидетельство о государственной регистрации — обязательно для детского питания, БАДов и специализированных продуктов.' },
+                    { term: 'Знак ЕАС', desc: 'Единый знак обращения продукции на рынке ЕАЭС; подтверждает, что товар прошёл все обязательные проверки безопасности.' }
+                ],
+                practice: {
+                    task: 'В кладовую ресторана привезли 3 товара: 1) партию охлаждённой говядины и сливочного масла; 2) детское фруктовое пюре; 3) торт с пометкой «Халяль». Какие документы подтверждения соответствия должен запросить технолог у поставщиков на каждый товар?',
+                    solution: '<b>Образец решения:</b><br>1) <i>Охлаждённая говядина и сливочное масло:</i> ветеринарно-санитарные документы и <b>Декларация о соответствии ТР ТС</b> (021/2011, 034/2013, 033/2013).<br>2) <i>Детское фруктовое пюре:</i> <b>Свидетельство о государственной регистрации (СГР)</b>, так как это специализированная пищевая продукция для детей.<br>3) <i>Торт «Халяль»:</i> обязательная <b>Декларация о соответствии</b> на кондитерские изделия + <b>Добровольный сертификат «Халяль»</b>.'
+                },
+                quiz: [
+                    {
+                        q: 'Кто несёт основную юридическую ответственность за достоверность сведений при декларировании соответствия?',
+                        options: ['Заявитель (изготовитель или импортёр)', 'Розничный покупатель', 'Типография, напечатавшая этикетку'],
+                        correct: 0,
+                        explanation: 'При декларировании заявитель сам формирует доказательную базу и несёт полную ответственность за безопасность продукции.'
+                    },
+                    {
+                        q: 'Что означает маркировка «ЕАС» на упаковке продуктов питания?',
+                        options: ['Продукция прошла обязательное подтверждение соответствия требованиям техрегламентов ЕАЭС', 'Товар произведён только в Европе', 'Продукт не содержит сахара'],
+                        correct: 0,
+                        explanation: 'ЕАС (Eurasian Conformity) — знак единого обращения продукции на рынке Евразийского экономического союза.'
+                    }
+                ]
+            },
+            {
+                id: 11,
+                module: 'RO23',
+                moduleName: 'РО 2.3 • Подтверждение соответствия и сертификация',
+                title: 'Аккредитация ОПС и ИЛ. Правила сертификации и декларирования продовольственного сырья',
+                summary: 'Национальный центр аккредитации (НЦА), этапы проверки продовольственного сырья и требования ТР ТС 021/2011.',
+                image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Аккредитация</b> — это процедура официального признания органом по аккредитации компетентности Органа по подтверждению соответствия (ОПС) или Испытательной лаборатории (ИЛ) выполнять работы в заявленной области.',
+                    'В Республике Казахстан единым национальным органом по аккредитации является <b>РГП «Национальный центр аккредитации» (НЦА)</b>. После успешной проверки ОПС и ИЛ вносятся в <b>Государственный реестр субъектов аккредитации</b> и получают аттестат аккредитации. В октябре 2013 года НЦА стал полноправным членом ILAC (Международной организации по аккредитации лабораторий), что позволило признавать казахстанские протоколы испытаний за рубежом.',
+                    '<b>Правила подтверждения соответствия продовольственного сырья (по ТР ТС 021/2011):</b><br>1. <i>Непереработанное продовольственное сырьё животного происхождения</i> (сырое мясо, сырое молоко, яйца, свежая рыба, мёд) подлежит обязательной <b>ветеринарно-санитарной экспертизе</b> (выдаётся ветеринарная справка / сертификат), а не декларированию.<br>2. <i>Переработанная пищевая продукция и сырьё</i> (мука, крупы, растительное масло, консервы, колбасы, сыры, полуфабрикаты) подлежат <b>декларированию соответствия</b>.<br>3. <i>Этапы декларирования:</i> отбор типовых образцов → испытания в аккредитованной ИЛ (проверка на токсичные элементы, пестициды, микотоксины, антибиотики, нитраты, БГКП и сальмонеллы) → регистрация декларации в реестре → нанесение знака ЕАС.'
+                ],
+                remember: [
+                    { term: 'НЦА РК', desc: 'Национальный центр аккредитации — орган, выдающий аттестаты аккредитации лабораториям (ИЛ) и ОПС в Казахстане.' },
+                    { term: 'Сырьё животного происхождения', desc: 'Непереработанные мясо, рыба, молоко и яйца проходят ветеринарно-санитарную экспертизу.' },
+                    { term: 'Показатели безопасности', desc: 'В лаборатории проверяют токсичные элементы (свинец, кадмий, мышьяк, ртуть), пестициды, нитраты и микробиологию.' }
+                ],
+                practice: {
+                    task: 'На склад столовой поступили два вида продукции: 1) охлаждённые тушки цыплят-бройлеров; 2) макаронные изделия группы А в пачках по 1 кг. Объясните, какие документы безопасности должны сопровождать каждый вид продукции при приёмке кладовщиком и технологом.',
+                    solution: '<b>Образец решения:</b><br>1) <i>Охлаждённые тушки цыплят-бройлеров</i> (непереработанное сырьё животного происхождения): должны сопровождаться <b>ветеринарным документом (ветеринарной справкой/сертификатом)</b>, подтверждающим прохождение ветсанэкспертизы.<br>2) <i>Макаронные изделия</i> (переработанная пищевая продукция): должны сопровождаться <b>Декларацией о соответствии ТР ТС 021/2011</b> и маркировкой со знаком <b>ЕАС</b>.'
+                },
+                quiz: [
+                    {
+                        q: 'Какая организация в Республике Казахстан проводит аккредитацию испытательных лабораторий и ОПС?',
+                        options: ['Национальный центр аккредитации (НЦА)', 'Национальный банк РК', 'Министерство просвещения РК'],
+                        correct: 0,
+                        explanation: 'РГП «Национальный центр аккредитации» (НЦА) является единственным национальным органом по аккредитации в РК.'
+                    },
+                    {
+                        q: 'Какой вид контроля обязателен для непереработанного сырого мяса, рыбы и яиц перед выпуском в обращение?',
+                        options: ['Ветеринарно-санитарная экспертиза', 'Добровольная сертификация ISO 9001', 'Патентование рецептуры'],
+                        correct: 0,
+                        explanation: 'Согласно ТР ТС 021/2011, непереработанное продовольственное сырьё животного происхождения подлежит ветсанэкспертизе.'
+                    }
+                ]
+            },
+            {
+                id: 12,
+                module: 'RO23',
+                moduleName: 'РО 2.3 • Подтверждение соответствия и сертификация',
+                title: 'Сертификация услуг общественного питания',
+                summary: 'Стандарты СТ РК 3.5, СТ РК 3.6, классификация предприятий общепита и преимущества сертификации услуг.',
+                image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Сертификация услуг общественного питания</b> — это процедура независимого подтверждения того, что услуги по изготовлению кулинарной продукции, организации её потребления и обслуживанию гостей соответствуют требованиям национальных стандартов (<b>СТ РК 3.5</b> «Порядок проведения сертификации услуг», <b>СТ РК 3.6</b>, <b>ГОСТ 30389 / СТ РК</b> классификация предприятий общепита).',
+                    '<b>Добровольный характер:</b> В Республике Казахстан сертификация услуг общественного питания является <b>добровольной</b> процедурой. Однако соблюдение санитарных норм (СанПиН) и технических регламентов на выпускаемые блюда остаётся обязательным по закону для всех кафе, ресторанов и столовых.',
+                    '<b>Что оценивается при сертификации ресторана или кафе:</b><br>1) <i>Безопасность и качество кулинарной продукции</i> (наличие ТТК, соблюдение товарного соседства, температурных режимов, бракеражного журнала).<br>2) <i>Материально-техническая база</i> (состояние производственных цехов, вентиляции, оборудования, столовой посуды).<br>3) <i>Квалификация персонала</i> (наличие медицинских книжек, профильного образования поваров и официантов).<br>4) <i>Культура обслуживания</i> (интерьер, меню, скорость подачи, вежливость персонала).',
+                    '<b>Преимущества получения сертификата на услуги общепита:</b> повышение доверия гостей и туристов, право на присвоение категории («люкс», «высшая», «первая»), преимущество при участии в государственных закупках и тендерах (например, на организацию питания в школах и больницах).'
+                ],
+                remember: [
+                    { term: 'Добровольная процедура', desc: 'Сертификация услуг общественного питания в РК проводится добровольно по инициативе владельца предприятия.' },
+                    { term: 'Объекты оценки', desc: 'Безопасность блюд, состояние цехов и зала, квалификация персонала и культура обслуживания.' },
+                    { term: 'Главные плюсы для бизнеса', desc: 'Победа в тендерах (школы, санатории), присвоение категории ресторана и доверие гостей.' }
+                ],
+                practice: {
+                    task: 'Владелец нового семейного кафе в Караганде хочет участвовать в тендере на организацию горячего питания и повысить доверие клиентов. Он спрашивает технолога: обязательна ли сертификация услуг кафе в РК и какие 4 блока проверят эксперты ОПС при сертификации?',
+                    solution: '<b>Образец решения:</b><br>1. Сертификация услуг общественного питания в РК является <b>добровольной</b>.<br>2. Эксперты проверят: 1) безопасность и качество блюд (ТТК, бракераж, лаборатория); 2) состояние цехов, зала и оборудования; 3) квалификацию и медкнижки персонала; 4) уровень культуры обслуживания и оформление меню.'
+                },
+                quiz: [
+                    {
+                        q: 'Является ли сертификация услуг общественного питания в Республике Казахстан обязательной или добровольной?',
+                        options: ['Добровольной', 'Обязательной для всех без исключения ларьков', 'Запрещённой законом'],
+                        correct: 0,
+                        explanation: 'Сертификация услуг питания в РК проводится на добровольной основе.'
+                    },
+                    {
+                        q: 'Что из перечисленного проверяется при сертификации услуг ресторана?',
+                        options: ['Качество и безопасность блюд, состояние цехов и зала, квалификация персонала', 'Только цвет штор в зале', 'Только количество подписчиков в соцсетях'],
+                        correct: 0,
+                        explanation: 'Оценка охватывает технологическую безопасность, материально-техническую базу, персонал и сервис.'
+                    }
+                ]
+            },
+            {
+                id: 13,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Ознакомление и изучение документов в сфере ПС. Заполнение образцов бланков по сертификации',
+                summary: 'Пакет документов для сертификации, порядок заполнения заявки, бланка сертификата и инспекционный контроль.',
+                image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    'Для проведения сертификации или декларирования продукции предприятие формирует пакет документов в сфере подтверждения соответствия (ПС).',
+                    '<b>Перечень основных документов, подаваемых заявителем:</b><br>1) <i>Заявка на проведение сертификации</i> (указываются наименование и БИН заявителя, юридический адрес, наименование продукции, код ТН ВЭД ЕАЭС, нормативный документ — ГОСТ/СТ РК/ТР ТС, схема сертификации).<br>2) <i>Нормативная и техническая документация</i> на продукцию (ГОСТ, СТ РК, рецептуры, ТТК).<br>3) <i>Товаросопроводительные документы</i> (договор/контракт на поставку, инвойс, накладная — для импортных партий).<br>4) <i>Протоколы испытаний</i> (если испытания уже проведены в аккредитованной ИЛ).',
+                    '<b>Обязательные реквизиты бланка Сертификата соответствия ЕАЭС:</b><br>• Регистрационный номер сертификата и типографский номер бланка;<br>• Наименование, адрес и номер аттестата аккредитации ОПС;<br>• Наименование и адрес заявителя и изготовителя;<br>• Полное наименование продукции, код ТН ВЭД и форма выпуска (серийный выпуск, партия или единичное изделие);<br>• Обозначение технического регламента, на соответствие которому проведена проверка;<br>• Основания выдачи (номера протоколов испытаний и акта анализа производства);<br>• Срок действия сертификата (для серийной продукции — до 5 лет; для партии — не устанавливается или ограничивается сроком годности продукта).',
+                    '<b>Инспекционный контроль:</b> Если сертификат выдан на серийный выпуск сроком более 1 года, ОПС проводит плановый инспекционный контроль (обычно 1 раз в год), чтобы убедиться, что качество продукции не снизилось.'
+                ],
+                remember: [
+                    { term: 'Код ТН ВЭД ЕАЭС', desc: 'Товарная номенклатура внешнеэкономической деятельности — цифровой код товара, обязательный в заявке и сертификате.' },
+                    { term: 'Срок действия сертификата', desc: 'На серийный выпуск — до 5 лет (с ежегодным инспекционным контролем); на партию — на срок годности партии.' },
+                    { term: 'Основание выдачи', desc: 'В сертификате обязательно указываются номер протокола испытаний и аккредитованная лаборатория.' }
+                ],
+                practice: {
+                    task: 'Проверьте правильность заполнения фрагмента заявки на сертификацию пищевой продукции и найдите 2 ошибки:<br><i>«Заявитель: ТОО "Караганда-Хлеб", БИН 180540012345. Продукция: Печенье овсяное, код ТН ВЭД 1905 31. Схема: серийный выпуск сроком на 10 лет. Основание для выдачи: устное заверение главного технолога без лабораторных испытаний».</i>',
+                    solution: '<b>Образец решения (найдены 2 ошибки):</b><br>1. <i>Срок действия:</i> максимальный срок действия сертификата на серийный выпуск составляет <b>не более 5 лет</b> (а не 10 лет).<br>2. <i>Основание для выдачи:</i> сертификат не может выдаваться по устному заверению — обязателен официальный <b>Протокол испытаний</b> аккредитованной лаборатории (ИЛ).'
+                },
+                quiz: [
+                    {
+                        q: 'Какой максимальный срок действия сертификата соответствия на серийно выпускаемую продукцию в ЕАЭС?',
+                        options: ['До 5 лет', 'До 25 лет', 'Только 3 дня'],
+                        correct: 0,
+                        explanation: 'Сертификат соответствия на серийный выпуск оформляется на срок не более 5 лет.'
+                    },
+                    {
+                        q: 'Как называется периодическая проверка сертифицированной серийной продукции со стороны ОПС?',
+                        options: ['Инспекционный контроль', 'Инвентаризация склада', 'Аукцион'],
+                        correct: 0,
+                        explanation: 'Инспекционный контроль подтверждает, что предприятие продолжает выпускать продукцию, соответствующую требованиям.'
+                    }
+                ]
+            },
+            {
+                id: 14,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Основные принципы системы менеджмента качества (СМК)',
+                summary: 'Стандарты ISO 9000:2015 и ISO 9001:2015, 7 принципов менеджмента качества и цикл PDCA Деминга.',
+                image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Система менеджмента качества (СМК)</b> — это часть системы управления организацией, направленная на достижение стабильного качества продукции и услуг и повышение удовлетворённости потребителей. Базовые международные стандарты: <b>ISO 9000:2015</b> (Основные положения и словарь) и <b>ISO 9001:2015</b> (Требования к СМК).',
+                    '<b>Зачем нужна СМК в общественном питании:</b> Если контролировать только готовое блюдо на раздаче, исправлять брак уже поздно. СМК переносит акцент на <i>управление самими процессами</i>: приёмкой сырья, хранением, холодной и тепловой обработкой, обучением поваров.',
+                    '<b>7 принципов менеджмента качества по ISO 9000:2015 (обязательно выучить!):</b><br>1. <i>Ориентация на потребителя</i> — понимание текущих и будущих потребностей гостей.<br>2. <i>Лидерство</i> — руководители создают единство цели и вовлекают команду.<br>3. <i>Взаимодействие работников</i> — компетентный и мотивированный персонал на всех уровнях.<br>4. <i>Процессный подход</i> — деятельность рассматривается как система взаимосвязанных процессов.<br>5. <i>Улучшение</i> — постоянное совершенствование (кайдзен).<br>6. <i>Принятие решений, основанное на свидетельствах</i> — решения принимаются на основе фактов, замеров и данных, а не догадок.<br>7. <i>Менеджмент взаимоотношений</i> — взаимовыгодная работа с надёжными поставщиками сырья.',
+                    '<b>Цикл PDCA (цикл Шухарта — Деминга):</b> непрерывный круг управления качеством: <b>Plan</b> (Планируй) → <b>Do</b> (Делай) → <b>Check</b> (Проверяй) → <b>Act</b> (Действуй/Корректируй).'
+                ],
+                remember: [
+                    { term: '7 принципов СМК', desc: 'Ориентация на потребителя, Лидерство, Взаимодействие работников, Процессный подход, Улучшение, Решения на фактах, Менеджмент взаимоотношений.' },
+                    { term: 'Цикл PDCA', desc: 'Plan (Планируй) → Do (Делай) → Check (Проверяй) → Act (Действуй).' },
+                    { term: 'ISO 9001:2015', desc: 'Главный стандарт, устанавливающий требования к системе менеджмента качества.' }
+                ],
+                practice: {
+                    task: 'В ресторане участились жалобы гостей на то, что стейки прожарки Medium приносят пересушенными. Шеф-повар расписал этапы цикла PDCA для решения проблемы. Соотнесите действия шеф-повара с этапами P, D, C, A:<br>1) Замерить температуру внутри стейка щуповым термометром у 20 порций;<br>2) Разработать новый регламент времени обжарки и температуры сковороды;<br>3) Обучить поваров и начать готовить по новому регламенту;<br>4) Закрепить успешный регламент в ТТК или скорректировать время на 30 секунд.',
+                    solution: '<b>Образец решения:</b><br>• <b>Plan (Планируй):</b> 2) Разработать новый регламент обжарки.<br>• <b>Do (Делай):</b> 3) Обучить поваров и готовить по регламенту.<br>• <b>Check (Проверяй):</b> 1) Замерить температуру щуповым термометром у 20 порций.<br>• <b>Act (Действуй):</b> 4) Закрепить регламент в ТТК или внести корректировку.'
+                },
+                quiz: [
+                    {
+                        q: 'Сколько принципов менеджмента качества закреплено в стандарте ISO 9000:2015?',
+                        options: ['7 принципов', '3 принципа', '12 принципов'],
+                        correct: 0,
+                        explanation: 'В действующей версии ISO 9000:2015 закреплены 7 базовых принципов менеджмента качества.'
+                    },
+                    {
+                        q: 'Как расшифровывается цикл непрерывного улучшения качества PDCA?',
+                        options: ['Plan — Do — Check — Act (Планируй — Делай — Проверяй — Действуй)', 'Product — Design — Cost — Audit', 'Price — Delivery — Client — Agreement'],
+                        correct: 0,
+                        explanation: 'Цикл PDCA (Деминга — Шухарта) лежит в основе процессного подхода в стандартах ISO 9001 и ISO 22000.'
+                    }
+                ]
+            },
+            {
+                id: 15,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Основные понятия метрологии. Краткая история, цели, задачи, объекты и субъекты метрологии',
+                summary: 'Закон РК «Об обеспечении единства измерений», разделы метрологии, эталон, поверка и калибровка.',
+                image: 'https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Метрология</b> (от греч. <i>metron</i> — мера и <i>logos</i> — учение) — это наука об измерениях, методах и средствах обеспечения их единства и способах достижения требуемой точности.',
+                    '<b>Краткая история:</b> Измерения возникли в древности при обмене товарами и строительстве (локоть, пядь, пуд, золотник). Важнейший перелом произошёл во Франции в конце XVIII века с созданием <b>метрической системы мер</b> (метр и килограмм), а в <b>1875 году</b> 17 государств подписали <b>Метрическую конвенцию</b>. В Республике Казахстан действует <b>Закон РК «Об обеспечении единства измерений» от 7 июня 2000 года № 53-II</b>.',
+                    '<b>Основополагающая цель метрологии</b> — обеспечение <b>единства измерений</b>, то есть такого состояния измерений, при котором их результаты выражены в узаконенных единицах, а погрешности измерений не выходят за установленные границы с заданной вероятностью.',
+                    '<b>Структурные элементы (разделы) метрологии:</b><br>1) <i>Теоретическая (фундаментальная)</i> — разрабатывает общую теорию измерений и систему физических величин.<br>2) <i>Законодательная</i> — устанавливает обязательные государственные требования к средствам измерений (государственный метрологический контроль в торговле, медицине, общепите).<br>3) <i>Прикладная (практическая)</i> — занимается применением средств измерений на предприятиях.',
+                    '<b>Объекты метрологии:</b> физические величины, единицы величин, эталоны, средства и методики измерений. <b>Субъекты:</b> государственная метрологическая служба (КТРМ, КазСтандарт) и метрологические службы предприятий.',
+                    '<b>Поверка vs Калибровка:</b> <i>Поверка</i> — обязательная государственная процедура подтверждения пригодности средства измерений (например, товарных весов на кухне и в магазине), завершающаяся клеймом или сертификатом о поверке. <i>Калибровка</i> — добровольное определение действительных метрологических характеристик прибора для внутренних нужд предприятия.'
+                ],
+                remember: [
+                    { term: 'Единство измерений', desc: 'Состояние измерений, при котором результаты выражены в узаконенных единицах, а погрешности находятся в допустимых границах.' },
+                    { term: 'Поверка СИ', desc: 'Обязательная государственная проверка точности весов, термометров и других приборов, применяемых в торговле и общепите.' },
+                    { term: 'Эталон единицы', desc: 'Высокоточное средство измерений, предназначенное для воспроизведения и хранения единицы величины и передачи её размера рабочим приборам.' }
+                ],
+                practice: {
+                    task: 'При проверке горячего и холодного цехов столовой инспектор обнаружил, что электронные порционные весы для взвешивания мяса не проходили ежегодную поверку в течение 2 лет, а поверочное клеймо повреждено. Может ли повар продолжать работать на этих весах и к какому разделу метрологии относится данное требование?',
+                    solution: '<b>Образец решения:</b><br>1. Работать на неповеренных весах при приготовлении и отпуске продукции <b>запрещено</b>, так как это может привести к обвесу потребителей и нарушению рецептуры (недовложению сырья).<br>2. Обязательная поверка весов, используемых в торговле и общественном питании, относится к <b>законодательной метрологии</b> (Закон РК «Об обеспечении единства измерений»).'
+                },
+                quiz: [
+                    {
+                        q: 'Как называется совокупность операций для подтверждения соответствия средства измерений (например, кухонных весов) обязательным метрологическим требованиям?',
+                        options: ['Поверка средств измерений', 'Сертификация услуг', 'Дегустация'],
+                        correct: 0,
+                        explanation: 'Поверка является обязательной метрологической процедурой для средств измерений в сфере государственного регулирования.'
+                    },
+                    {
+                        q: 'Какой раздел метрологии устанавливает обязательные правила и государственный контроль за средствами измерений?',
+                        options: ['Законодательная метрология', 'Теоретическая метрология', 'Астрономическая метрология'],
+                        correct: 0,
+                        explanation: 'Законодательная метрология регламентирует обязательные требования к единицам, эталонам и средствам измерений.'
+                    }
+                ]
+            },
+            {
+                id: 16,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Международные и региональные метрологические организации',
+                summary: 'МБМВ (BIPM), МОЗМ (OIML), Метрическая конвенция 1875 г. и региональная организация КООМЕТ.',
+                image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    'Для того чтобы 1 килограмм или 1 литр в Казахстане, Франции, Китае и США были абсолютно одинаковыми, созданы международные и региональные метрологические организации.',
+                    '<b>1. Международная организация мер и весов (МОМВ) и МБМВ (BIPM):</b><br>Учреждена в <b>1875 году</b> в Париже при подписании <b>Метрической конвенции</b>. Высший орган — <i>Генеральная конференция по мерам и весам (ГКМВ)</i>, которая принимает решения об определениях единиц измерений СИ и эталонах. Постоянно действующий научный центр — <b>Международное бюро мер и весов (МБМВ / BIPM)</b>, расположенное в городе Севр (пригород Парижа, Франция), где хранятся международные эталоны.',
+                    '<b>2. Международная организация законодательной метрологии (МОЗМ / OIML):</b><br>Основана в 1955 году (штаб-квартира — Париж). Главная задача МОЗМ — разработка международных рекомендаций по поверке, испытаниям и утверждению типа средств измерений (весов, расходомеров, дозаторов, термометров), чтобы приборы, проверенные в одной стране, признавались в других странах.',
+                    '<b>3. Региональная метрологическая организация КООМЕТ (COOMET):</b><br>Евро-Азиатское сотрудничество государственных метрологических учреждений (создано в 1991 году). Объединяет национальные метрологические институты стран СНГ (включая Казахстан — РГП «КазСтандарт»), Европы и Азии для сличения национальных эталонов и подготовки кадров.'
+                ],
+                remember: [
+                    { term: 'МБМВ (BIPM)', desc: 'Международное бюро мер и весов (Севр, Франция) — хранитель международных эталонов и научный центр Метрической конвенции.' },
+                    { term: 'МОЗМ (OIML)', desc: 'Международная организация законодательной метрологии — разрабатывает правила поверки и испытаний измерительных приборов.' },
+                    { term: 'КООМЕТ (COOMET)', desc: 'Региональная организация Евро-Азиатского сотрудничества государственных метрологических учреждений с участием РК.' }
+                ],
+                practice: {
+                    task: 'На заводе в Германии выпустили высокоточные лабораторные весы, имеющие сертификат соответствия международным рекомендациям OIML R 76. Какая международная организация разработала эти рекомендации по законодательной метрологии и в какой региональной организации Казахстан проводит сличение своих национальных эталонов массы?',
+                    solution: '<b>Образец решения:</b><br>1. Рекомендации OIML R 76 разработала <b>Международная организация законодательной метрологии (МОЗМ / OIML)</b>.<br>2. Сличение национальных эталонов массы, температуры и других величин Казахстан проводит в рамках региональной организации <b>КООМЕТ (COOMET)</b>.'
+                },
+                quiz: [
+                    {
+                        q: 'Как расшифровывается аббревиатура МБМВ?',
+                        options: ['Международное бюро мер и весов', 'Министерство безопасности морских вод', 'Межгосударственный банк малого бизнеса'],
+                        correct: 0,
+                        explanation: 'МБМВ (BIPM) — Международное бюро мер и весов, созданное по Метрической конвенции 1875 года.'
+                    },
+                    {
+                        q: 'В какой региональной метрологической организации активно участвует Республика Казахстан?',
+                        options: ['КООМЕТ (COOMET)', 'НАСА (NASA)', 'ОПЕК (OPEC)'],
+                        correct: 0,
+                        explanation: 'КООМЕТ объединяет государственные метрологические учреждения стран Евро-Азиатского региона, включая РК.'
+                    }
+                ]
+            },
+            {
+                id: 17,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Виды и методы измерений. Средства измерений',
+                summary: 'Прямые и косвенные измерения, методы непосредственной оценки и сравнения, измерительные приборы на кухне.',
+                image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>Измерение</b> — это нахождение значения физической величины опытным путём с помощью специальных технических средств.',
+                    '<b>1. Виды измерений по способу получения результата:</b><br>• <i>Прямые измерения</i> — искомое значение величины находят непосредственно из опытных данных (взвешивание муки на весах, измерение температуры в холодильнике термометром).<br>• <i>Косвенные измерения</i> — значение величины вычисляют по формуле на основании результатов прямых измерений других величин (например, определение плотности молока или расчёт калорийности блюда по массе белков, жиров и углеводов).<br>• <i>Совокупные и совместные измерения</i> — одновременные измерения нескольких одноимённых или разноимённых величин для нахождения зависимости между ними.',
+                    '<b>По метрологическому назначению</b> измерения делятся на 2 категории: <i>эталонные</i> (высшей точности) и <i>рабочие</i> (технические — измерения при помощи рабочих средств измерений на производстве и в торговле).',
+                    '<b>2. Методы измерений:</b><br>• <i>Метод непосредственной оценки</i> — значение величины определяют прямо по отсчётному устройству прибора (цифровому табло электронных весов или шкале термометра).<br>• <i>Метод сравнения с мерой</i> — измеряемую величину сравнивают с величиной, воспроизводимой мерой (взвешивание на рычажных чашечных весах с помощью набора гирь). Разновидности метода сравнения: <i>нулевой метод</i> (равновесие весов), <i>дифференциальный</i> (измерение разности), <i>метод замещения</i> и <i>метод совпадений</i>.',
+                    '<b>3. Средства измерений (СИ) в общественном питании:</b><br>• <i>Меры</i> (гири, мерные кружки и цилиндры);<br>• <i>Измерительные приборы</i> (весы электронные и механические, игольчатые термометры-щупы для мяса, психрометры для контроля влажности на складе, ареометры/лактоденсиметры для проверки плотности молока, рефрактометры для определения содержания сахара в сиропах и соках).'
+                ],
+                remember: [
+                    { term: 'Прямое vs Косвенное', desc: 'Прямое — сразу с прибора (температура, масса); Косвенное — расчёт по формуле из прямых замеров.' },
+                    { term: '2 главных метода', desc: 'Метод непосредственной оценки (по шкале/дисплею) и Метод сравнения с мерой (гирями).' },
+                    { term: 'Приборы технолога', desc: 'Весы, термометр-щуп, психрометр (влажность), лактоденсиметр (плотность молока), рефрактометр (сахаристость).' }
+                ],
+                practice: {
+                    task: 'Определите вид и метод измерения в каждой производственной ситуации:<br>1) Повар взвесил 250 г сливочного масла на электронных настольных весах, считав цифру с дисплея.<br>2) Кладовщик взвесил мешок сахара на равноплечих рычажных весах, уравновесив его гирями массой 50 кг.<br>3) Технолог вычислил энергетическую ценность порции супа, умножив измеренную массу белков, жиров и углеводов на коэффициенты калорийности.',
+                    solution: '<b>Образец решения:</b><br>1) <i>Электронные весы:</i> прямое рабочее измерение; метод <b>непосредственной оценки</b>.<br>2) <i>Рычажные весы с гирями:</i> прямое рабочее измерение; метод <b>сравнения с мерой</b> (нулевая разновидность).<br>3) <i>Расчёт калорийности:</i> <b>косвенное измерение</b> (величина получена расчётным путём из других измерений).'
+                },
+                quiz: [
+                    {
+                        q: 'Измерение температуры внутри запекаемой курицы с помощью цифрового термометра-щупа — это:',
+                        options: ['Прямое измерение методом непосредственной оценки', 'Косвенное измерение методом замещения', 'Эталонное измерение'],
+                        correct: 0,
+                        explanation: 'Температура считывается напрямую с дисплея рабочего термометра без дополнительных вычислений.'
+                    },
+                    {
+                        q: 'Какой прибор используется в кондитерском и консервном производстве для быстрого измерения массовой доли сахара (сухих веществ) в сиропе?',
+                        options: ['Рефрактометр', 'Барометр', 'Штангенциркуль'],
+                        correct: 0,
+                        explanation: 'Рефрактометр измеряет показатель преломления света и сразу показывает процент содержания сахара (по шкале Брикса).'
+                    }
+                ]
+            },
+            {
+                id: 18,
+                module: 'RO24',
+                moduleName: 'РО 2.4 • Документация ПС, система менеджмента качества и метрология',
+                title: 'Понятие о системе менеджмента качества. Сертификация СМК',
+                summary: 'Международная система единиц СИ (7 основных единиц), измерительные шкалы и этапы сертификации СМК.',
+                image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+                theory: [
+                    '<b>1. Измерительные шкалы и Международная система единиц СИ (SI):</b><br>В метрологии выделяют 4 основных типа измерительных шкал: <i>шкала наименований</i> (цвет, сорт), <i>шкала порядка</i> (баллы дегустационной оценки блюда от 1 до 5), <i>шкала интервалов</i> (температура по Цельсию °C) и <i>шкала отношений</i> (масса в кг, длина в м, температура по Кельвину К).<br><b>Международная система единиц СИ (SI)</b> принята в 1960 году и является обязательной в Казахстане. Она включает <b>7 основных единиц</b>:<br>• Длина — <b>метр (м)</b>;<br>• Масса — <b>килограмм (кг)</b>;<br>• Время — <b>секунда (с)</b>;<br>• Сила электрического тока — <b>ампер (А)</b>;<br>• Термодинамическая температура — <b>кельвин (К)</b> (в быту и кулинарии также разрешён градус Цельсия °C);<br>• Количество вещества — <b>моль (моль)</b>;<br>• Сила света — <b>кандела (кд)</b>.',
+                    '<b>2. Построение и сертификация Системы менеджмента качества (СМК):</b><br>Внедрение и сертификация СМК по стандартам <b>СТ РК ISO 9001</b> или <b>СТ РК ISO 22000 (ХАССП)</b> на пищевом предприятии включает 5 последовательных этапов:<br>1) <i>Диагностический аудит и обучение персонала</i> (анализ текущих процессов на кухне).<br>2) <i>Разработка документации СМК</i> (Политика в области качества, Руководство по качеству, документированные процедуры, рабочие инструкции и планы ХАССП).<br>3) <i>Внедрение процессов в работу</i> (ведение журналов температур, контроль приёмки сырья, прослеживаемость партий).<br>4) <i>Внутренний аудит и анализ со стороны руководства</i> (проверка готовности собственными аудиторами).<br>5) <i>Сертификационный аудит аккредитованным ОПС</i> (проверка документов и выезд на производство → выдача сертификата СМК сроком на 3 года с ежегодным инспекционным контролем).'
+                ],
+                remember: [
+                    { term: '7 основных единиц СИ', desc: 'Метр (м), килограмм (кг), секунда (с), ампер (А), кельвин (К), моль (моль), кандела (кд).' },
+                    { term: 'Действительное значение', desc: 'Значение физической величины, полученное экспериментальным путём и настолько близкое к истинному, что может быть использовано вместо него.' },
+                    { term: 'Сертификат СМК', desc: 'Выдаётся аккредитованным ОПС сроком на 3 года с проведением ежегодного инспекционного аудита.' }
+                ],
+                practice: {
+                    task: 'Повар-технолог заполняет технологическую документацию и настраивает приборы на пищеблоке. Переведите в основные единицы Международной системы СИ следующие показатели: 1) масса порции мяса — 150 г; 2) время варки бульона — 2 часа; 3) температура в морозильной камере — -18 °C (подсказка: T(К) = t(°C) + 273,15).',
+                    solution: '<b>Образец решения:</b><br>1) <i>Масса:</i> 150 г = <b>0,15 кг</b> (основная единица массы в СИ — килограмм).<br>2) <i>Время:</i> 2 часа = 2 × 3600 = <b>7200 с</b> (основная единица времени в СИ — секунда).<br>3) <i>Температура:</i> -18 + 273,15 = <b>255,15 К</b> (основная единица термодинамической температуры в СИ — кельвин).'
+                },
+                quiz: [
+                    {
+                        q: 'Какая единица измерения массы является основной в Международной системе единиц СИ?',
+                        options: ['Килограмм (кг)', 'Грамм (г)', 'Тонна (т)'],
+                        correct: 0,
+                        explanation: 'В системе СИ основной единицей массы является килограмм (кг), несмотря на приставку «кило».'
+                    },
+                    {
+                        q: 'На какой срок выдаётся сертификат соответствия Системы менеджмента качества (ISO 9001 / ISO 22000)?',
+                        options: ['На 3 года (с ежегодным инспекционным контролем)', 'На 1 месяц', 'На 15 лет без проверок'],
+                        correct: 0,
+                        explanation: 'Сертификат СМК действует 3 года при условии прохождения ежегодных наблюдательных аудитов.'
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. ДАННЫЕ ДЛЯ ИНТЕРАКТИВНОЙ ШПАРГАЛКИ К ЭКЗАМЕНУ
+        // =========================================================================
+        const CHEATSHEETS = {
+            laws: `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-appleBlue text-xs font-semibold">Закон № 1</span>
+                        <h3 class="text-lg font-semibold text-appleText mt-3 mb-1">Закон РК «О стандартизации»</h3>
+                        <p class="text-xs font-mono text-appleSecondary mb-3">от 27 декабря 2021 г. № 183-VI ЗРК</p>
+                        <p class="text-xs sm:text-sm text-appleSecondary leading-relaxed">
+                            Регулирует разработку и применение стандартов в РК. Закрепляет принцип <b>добровольности</b> стандартов, работу Национального органа (<b>КазСтандарт</b>) и Технических комитетов. Стандарт обязателен, если на него ссылается закон или сам производитель на этикетке.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-appleBlue text-xs font-semibold">Закон № 2</span>
+                        <h3 class="text-lg font-semibold text-appleText mt-3 mb-1">Закон РК «О техническом регулировании»</h3>
+                        <p class="text-xs font-mono text-appleSecondary mb-3">от 30 декабря 2020 г. № 396-VI ЗРК</p>
+                        <p class="text-xs sm:text-sm text-appleSecondary leading-relaxed">
+                            Устанавливает обязательные требования к <b>безопасности</b> продукции и процессов через технические регламенты (ТР), правила сертификации, декларирования, государственного контроля и обращения продукции со знаком <b>ЕАС</b>.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-appleBlue text-xs font-semibold">Закон № 3</span>
+                        <h3 class="text-lg font-semibold text-appleText mt-3 mb-1">Закон РК «Об обеспечении единства измерений»</h3>
+                        <p class="text-xs font-mono text-appleSecondary mb-3">от 7 июня 2000 г. № 53-II</p>
+                        <p class="text-xs sm:text-sm text-appleSecondary leading-relaxed">
+                            Регулирует метрологическую деятельность в РК: применение единиц системы <b>СИ</b>, хранение государственных эталонов, обязательную <b>поверку</b> весов, термометров и других средств измерений в торговле и общепите.
+                        </p>
+                    </div>
+                </div>
+            `,
+            standards: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-black/[0.06]">
+                        <div class="text-xl font-bold text-appleBlue mb-1">СТ РК</div>
+                        <div class="text-xs font-semibold text-appleText mb-2">Национальный стандарт РК</div>
+                        <p class="text-xs text-appleSecondary leading-relaxed">Утверждается РГП «КазСтандарт» и действует на территории Республики Казахстан (например, СТ РК 3.5 на услуги).</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-black/[0.06]">
+                        <div class="text-xl font-bold text-appleText mb-1">ГОСТ</div>
+                        <div class="text-xs font-semibold text-appleText mb-2">Межгосударственный стандарт</div>
+                        <p class="text-xs text-appleSecondary leading-relaxed">Принимается Межгосударственным советом (МГС) стран СНГ для совместного применения в торговле и промышленности.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-black/[0.06]">
+                        <div class="text-xl font-bold text-emerald-600 mb-1">ISO / IEC</div>
+                        <div class="text-xs font-semibold text-appleText mb-2">Международный стандарт</div>
+                        <p class="text-xs text-appleSecondary leading-relaxed">Принимается Международной организацией по стандартизации ISO (Женева). Примеры: ISO 9001 (СМК), ISO 22000 (ХАССП).</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-black/[0.06]">
+                        <div class="text-xl font-bold text-amber-600 mb-1">СТ ТОО / АО</div>
+                        <div class="text-xs font-semibold text-appleText mb-2">Стандарт организации</div>
+                        <p class="text-xs text-appleSecondary leading-relaxed">Разрабатывается и утверждается самим предприятием на создаваемую и применяемую на данном предприятии продукцию.</p>
+                    </div>
+                </div>
+            `,
+            conformity: `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <h3 class="text-base font-semibold text-appleText mb-2">Сертификат соответствия</h3>
+                        <ul class="text-xs text-appleSecondary space-y-2 leading-relaxed">
+                            <li>• <b class="text-appleText">Кто оформляет:</b> Аккредитованный орган (ОПС) на защищённом бланке.</li>
+                            <li>• <b class="text-appleText">Ответственность:</b> Разделяют изготовитель и ОПС.</li>
+                            <li>• <b class="text-appleText">Срок:</b> На серию — до 5 лет; на партию — на срок годности.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <h3 class="text-base font-semibold text-appleText mb-2">Декларация о соответствии</h3>
+                        <ul class="text-xs text-appleSecondary space-y-2 leading-relaxed">
+                            <li>• <b class="text-appleText">Кто оформляет:</b> Сам заявитель (производитель/импортёр) с регистрацией в реестре.</li>
+                            <li>• <b class="text-appleText">Ответственность:</b> Полностью несёт заявитель.</li>
+                            <li>• <b class="text-appleText">Применение:</b> Основной документ для большинства продуктов питания в ЕАЭС.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <h3 class="text-base font-semibold text-appleText mb-2">СГР (Госрегистрация)</h3>
+                        <ul class="text-xs text-appleSecondary space-y-2 leading-relaxed">
+                            <li>• <b class="text-appleText">На что выдаётся:</b> Детское питание, БАДы, спортивное и лечебное питание, продукты нового вида.</li>
+                            <li>• <b class="text-appleText">Особенность:</b> Подтверждает санитарно-гигиеническую безопасность до начала выпуска.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            qms_si: `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <h3 class="text-base font-semibold text-appleText mb-3">7 принципов менеджмента качества (ISO 9000:2015)</h3>
+                        <ol class="text-xs sm:text-sm text-appleSecondary space-y-1.5 list-decimal list-inside">
+                            <li><b class="text-appleText">Ориентация на потребителя</b></li>
+                            <li><b class="text-appleText">Лидерство</b></li>
+                            <li><b class="text-appleText">Взаимодействие работников</b></li>
+                            <li><b class="text-appleText">Процессный подход</b></li>
+                            <li><b class="text-appleText">Улучшение</b></li>
+                            <li><b class="text-appleText">Принятие решений, основанное на свидетельствах</b></li>
+                            <li><b class="text-appleText">Менеджмент взаимоотношений</b></li>
+                        </ol>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-black/[0.06]">
+                        <h3 class="text-base font-semibold text-appleText mb-3">7 основных единиц системы СИ</h3>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Длина — <b>метр (м)</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Масса — <b>килограмм (кг)</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Время — <b>секунда (с)</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Сила тока — <b>ампер (А)</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Температура — <b>кельвин (К)</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface">Кол-во вещества — <b>моль</b></div>
+                            <div class="p-2.5 rounded-xl bg-appleSurface col-span-2">Сила света — <b>кандела (кд)</b></div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // =========================================================================
+        // 3. ВСЕ 35 ЭКЗАМЕНАЦИОННЫХ ВОПРОСОВ К ЗАЧЁТУ (ПМ 5) С ГОТОВЫМИ ОТВЕТАМИ
+        // =========================================================================
+        const EXAM_QA = [
+            { q: 'Сущность стандартизации и ее цели.', a: 'Стандартизация — деятельность по установлению правил и характеристик для добровольного многократного применения с целью упорядочения. Главные цели: повышение качества и конкурентоспособности продукции, безопасность жизни и здоровья граждан, устранение технических барьеров в торговле и ресурсосбережение.' },
+            { q: 'Основные направления развития стандартизации.', a: 'Опережающая стандартизация (перспективные повышенные требования), комплексная стандартизация (взаимоувязка требований от сырья до готового блюда и упаковки) и гармонизация стандартов с международными нормами (ISO, ЕАЭС).' },
+            { q: 'Методологическая основа стандартизации.', a: 'Научно обоснованная система принципов, методов (систематизация, унификация, симплификация, селекция, типизация) и уровней стандартизации (международный, региональный, межгосударственный, национальный, уровень организаций).' },
+            { q: 'Объекты стандартизации и их классификация.', a: 'Объекты стандартизации делятся на 3 группы: 1) Продукция (полуфабрикаты, готовые блюда); 2) Процессы (технологии кулинарной обработки, хранения); 3) Услуги (обслуживание в предприятиях общественного питания).' },
+            { q: 'Органы и службы стандартизации РК.', a: 'Уполномоченный госорган — Комитет технического регулирования и метрологии (КТРМ МТИ РК); Национальный орган по стандартизации — РГП «КазСтандарт»; отраслевые Технические комитеты (ТК) и службы стандартизации на предприятиях.' },
+            { q: 'Принципы стандартизации.', a: 'Добровольность применения стандартов, консенсус заинтересованных сторон, открытость и прозрачность разработки, гармонизация с международными стандартами, недопустимость создания препятствий в торговле.' },
+            { q: 'Нормативно-техническая документация на продукцию.', a: 'Технические регламенты (ТР ТС/ЕАЭС), национальные стандарты (СТ РК), межгосударственные стандарты (ГОСТ), стандарты организаций (СТ), сборники рецептур и технико-технологические карты (ТТК).' },
+            { q: 'Порядок разработки и утверждения национальных стандартов.', a: '1) Включение в Национальный план стандартизации; 2) Разработка первой редакции проекта в Техническом комитете; 3) Публичное обсуждение и достижение консенсуса; 4) Экспертиза в КазСтандарте; 5) Утверждение, регистрация и внесение в Единый госфонд НТД.' },
+            { q: 'Ознакомление и изучение нормативно-технической и технологической документации на продукцию общественного питания.', a: 'Базовые документы общепита: Сборники рецептур блюд и кулинарных изделий, Технико-технологические карты (ТТК — на фирменные блюда), ГОСТ и СТ РК на сырьё и услуги, санитарные правила и бракеражные журналы.' },
+            { q: 'Техническое регулирование.', a: 'Правовое регулирование отношений в области установления и применения обязательных требований к безопасности продукции, процессов, оценки соответствия и государственного контроля (Закон РК от 30.12.2020 № 396-VI ЗРК).' },
+            { q: 'Реформа технического регулирования в РК.', a: 'Переход от жёсткой системы сплошных обязательных ГОСТов к двухуровневой модели: обязательные Технические регламенты (только на безопасность) + добровольные стандарты (на качество и конкурентоспособность), гармонизированные с нормами ЕАЭС и ВТО.' },
+            { q: 'Государственный контроль.', a: 'Осуществляется КТРМ МТИ РК и органами санитарно-эпидемиологического контроля в форме проверок соблюдения требований технических регламентов, достоверности маркировки, наличия сертификатов/деклараций и поверенных средств измерений.' },
+            { q: 'Международная стандартизация.', a: 'Стандартизация, участие в которой открыто для соответствующих органов всех стран мира (ISO, IEC, Комиссия «Кодекс Алиментариус»). Позволяет унифицировать требования и развивать международную торговлю.' },
+            { q: 'Объекты стандартизации.', a: 'Конкретная продукция (изделие, сырьё), процесс (технологическая операция) или услуга, для которых разрабатываются требования, правила и характеристики.' },
+            { q: 'Роль сертификации в повышении качества продукции.', a: 'Сертификация защищает рынок от опасной и фальсифицированной продукции, помогает потребителям сделать осознанный выбор, стимулирует предприятия совершенствовать технологии и повышает доверие к бренду.' },
+            { q: 'Обязательная сертификация.', a: 'Форма обязательного подтверждения соответствия требованиям технических регламентов, проводимая независимым аккредитованным органом (ОПС) с выдачей сертификата соответствия и нанесением знака ЕАС.' },
+            { q: 'Добровольная сертификация.', a: 'Проводится по инициативе заявителя (изготовителя или исполнителя услуг) на соответствие стандартам, системам «Халяль», «Органик» или условиям договора для повышения конкурентоспособности.' },
+            { q: 'Декларирование соответствия.', a: 'Форма обязательного подтверждения соответствия, при которой сам заявитель на основании собственных доказательств и протоколов испытаний оформляет декларацию о соответствии и несёт полную ответственность за безопасность продукта.' },
+            { q: 'Аккредитация испытательной лаборатории.', a: 'Официальное признание Национальным центром аккредитации (НЦА) технической компетентности и независимости испытательной лаборатории (ИЛ) проводить испытания продукции в заявленной области.' },
+            { q: 'Правила проведения сертификации.', a: 'Подача заявки в ОПС → рассмотрение документов и выбор схемы → отбор и идентификация образцов → лабораторные испытания в аккредитованной ИЛ → анализ состояния производства (при серии) → выдача сертификата и инспекционный контроль.' },
+            { q: 'Декларирование продовольственного сырья.', a: 'Переработанное продовольственное сырьё (мука, крупы, масло, консервы) подлежит декларированию по ТР ТС 021/2011; непереработанное сырьё животного происхождения (сырое мясо, молоко, яйца, рыба) проходит ветеринарно-санитарную экспертизу.' },
+            { q: 'Сертификация услуг общественного питания.', a: 'Добровольная процедура оценки соответствия услуг ресторана, кафе или столовой стандартам (СТ РК 3.5, СТ РК 3.6): проверяется безопасность блюд, состояние цехов и зала, квалификация персонала и культура обслуживания.' },
+            { q: 'Основные понятия метрологии.', a: 'Метрология — наука об измерениях, методах и средствах обеспечения их единства. Ключевые понятия: физическая величина, измерение, единство измерений, погрешность, эталон, поверка и калибровка.' },
+            { q: 'История метрологии.', a: 'От древних антропометрических мер (локоть, пядь, пуд) к созданию метрической системы мер во Франции в конце XVIII века, подписанию Метрической конвенции в 1875 г. и введению Международной системы единиц СИ в 1960 г.' },
+            { q: 'Цели и задачи метрологии.', a: 'Главная цель — обеспечение единства и требуемой точности измерений. Задачи: создание и хранение эталонов, разработка методик измерений, государственный метрологический надзор и поверка приборов.' },
+            { q: 'Объекты и субъекты метрологии.', a: 'Объекты: физические величины, единицы величин, эталоны, средства и методики измерений. Субъекты: государственная метрологическая служба (КТРМ, КазСтандарт) и метрологические службы предприятий.' },
+            { q: 'Международные метрологические организации.', a: 'МОМВ / МБМВ (Международное бюро мер и весов в г. Севр, Франция — хранитель эталонов СИ) и МОЗМ / OIML (Международная организация законодательной метрологии).' },
+            { q: 'Региональные метрологические организации.', a: 'КООМЕТ (COOMET) — Евро-Азиатское сотрудничество государственных метрологических учреждений (с участием РК), EURAMET (Европа), APMP (Азиатско-Тихоокеанский регион).' },
+            { q: 'Задачи проведения процедуры подтверждения качества.', a: 'Удостоверение безопасности продукции для жизни и здоровья людей, предотвращение введения потребителей в заблуждение, подтверждение заявленных показателей качества и содействие экспорту.' },
+            { q: 'Субъекты сертификации.', a: 'Первая сторона — заявитель (изготовитель, продавец); вторая сторона — потребитель; третья сторона — независимые аккредитованные органы по подтверждению соответствия (ОПС) и испытательные лаборатории (ИЛ).' },
+            { q: 'Сертификат соответствия нормам технического регламента.', a: 'Официальный документ установленного образца ЕАЭС, выданный аккредитованным ОПС и подтверждающий, что продукция отвечает всем обязательным требованиям безопасности технического регламента.' },
+            { q: 'Добровольные сертификаты.', a: 'Документы, выдаваемые по инициативе предприятия (например, сертификат СМК ISO 9001, ISO 22000, «Халяль», сертификат на услуги общепита) для подтверждения высокого качества и сервиса.' },
+            { q: 'Сертификат происхождения.', a: 'Документ (например, формы СТ-KZ или СТ-1), однозначно свидетельствующий о стране происхождения товара; необходим для получения таможенных льгот и участия в госзакупках.' },
+            { q: 'Декларация о соответствии.', a: 'Документ, в котором изготовитель или импортёр под свою полную ответственность удостоверяет, что выпускаемая им продукция соответствует требованиям технических регламентов ЕАЭС.' },
+            { q: 'Аккредитация ОПС.', a: 'Процедура официального подтверждения Национальным центром аккредитации (НЦА) компетентности и беспристрастности Органа по подтверждению соответствия выполнять работы по сертификации в закреплённой области.' }
+        ];
+
+        // =========================================================================
+        // 4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (С СОХРАНЕНИЕМ ПРОГРЕССА В LOCALSTORAGE)
+        // =========================================================================
+        let appState = {
+            moduleFilter: 'all',
+            searchQuery: '',
+            completedLessons: JSON.parse(localStorage.getItem('std_completed_lessons') || '[]'),
+            examStatus: JSON.parse(localStorage.getItem('std_exam_status') || '{}'),
+            examFilter: 'all',
+            examSearch: '',
+            activeModalId: 1
+        };
+
+        // Тематический SVG-fallback для защиты от битых картинок
+        function applyFallbackSvg(img, topicId) {
+            img.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+                <rect width="800" height="480" fill="#F5F5F7"/>
+                <rect x="330" y="140" width="140" height="140" rx="32" fill="#0071E3" fill-opacity="0.1"/>
+                <text x="400" y="222" font-family="Inter, sans-serif" font-size="36" font-weight="600" fill="#0071E3" text-anchor="middle">№${topicId}</text>
+                <text x="400" y="330" font-family="Inter, sans-serif" font-size="18" font-weight="500" fill="#1D1D1F" text-anchor="middle">Основы стандартизации • Конспект</text>
+            </svg>`;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function updateProgressUI() {
+            const count = appState.completedLessons.length;
+            const pct = Math.round((count / COURSE_TOPICS.length) * 100);
+            document.getElementById('header-progress-text').textContent = `${count} из 18 тем`;
+            document.getElementById('header-progress-bar').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 5. РЕНДЕР КАТАЛОГА 18 ТЕМ
+        // =========================================================================
+        function renderTopicsGrid() {
+            const grid = document.getElementById('topics-grid');
+            const empty = document.getElementById('topics-empty');
+            const q = appState.searchQuery.trim().toLowerCase();
+
+            const list = COURSE_TOPICS.filter(t => {
+                const matchMod = appState.moduleFilter === 'all' || t.module === appState.moduleFilter;
+                const matchText = !q ||
+                    t.title.toLowerCase().includes(q) ||
+                    t.summary.toLowerCase().includes(q) ||
+                    t.theory.some(p => p.toLowerCase().includes(q)) ||
+                    `тема ${t.id}`.includes(q);
+                return matchMod && matchText;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = list.map(topic => {
+                const isDone = appState.completedLessons.includes(topic.id);
+                return `
+                    <article onclick="openTopicModal(${topic.id})" class="apple-card bg-white rounded-[24px] overflow-hidden border border-black/[0.08] cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-48 bg-appleSurface overflow-hidden">
+                                <img 
+                                    src="${topic.image}" 
+                                    alt="Тема ${topic.id}: ${topic.title}" 
+                                    loading="lazy"
+                                    onerror="applyFallbackSvg(this, ${topic.id})"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-white/92 backdrop-blur-md text-xs font-semibold text-appleText shadow-sm">
+                                        Тема ${topic.id}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-full ${isDone ? 'bg-emerald-600 text-white' : 'bg-black/60 text-white'} backdrop-blur-md text-[11px] font-medium">
+                                        ${isDone ? '✓ Изучено' : 'Не изучено'}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-6 pb-4">
+                                <div class="text-[11px] font-semibold text-appleBlue mb-1.5">
+                                    ${topic.moduleName}
+                                </div>
+                                <h3 class="text-lg font-semibold text-appleText leading-snug group-hover:text-appleBlue transition-colors mb-2.5">
+                                    ${topic.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-appleSecondary leading-relaxed line-clamp-3">
+                                    ${topic.summary}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium">
+                            <span class="text-appleSecondary">Теория + кейс + тест</span>
+                            <span class="text-appleBlue flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Открыть конспект →
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setModuleFilter(mod) {
+            appState.moduleFilter = mod;
+            document.querySelectorAll('.mod-btn').forEach(btn => {
+                const active = btn.dataset.mod === mod;
+                btn.className = active
+                    ? 'mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-appleText text-white transition-all'
+                    : 'mod-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-appleSecondary hover:text-appleText border border-black/[0.08] transition-all';
+            });
+            renderTopicsGrid();
+        }
+
+        function handleSearch(val) {
+            appState.searchQuery = val;
+            renderTopicsGrid();
+        }
+
+        function resetFilters() {
+            appState.moduleFilter = 'all';
+            appState.searchQuery = '';
+            document.getElementById('topic-search').value = '';
+            setModuleFilter('all');
+        }
+
+        // =========================================================================
+        // 6. МОДАЛЬНОЕ ОКНО: ПОЛНЫЙ КОНСПЕКТ, ПРАКТИКА И МИНИ-ТЕСТ
+        // =========================================================================
+        function openTopicModal(id) {
+            const topic = COURSE_TOPICS.find(t => t.id === id);
+            if (!topic) return;
+
+            appState.activeModalId = id;
+            const isDone = appState.completedLessons.includes(id);
+
+            document.getElementById('modal-badge').textContent = `Тема ${topic.id} из 18`;
+            document.getElementById('modal-module').textContent = topic.moduleName;
+            document.getElementById('modal-sub').textContent = `${topic.moduleName} • Конспект для студентов ОП-22, ОП-26-4т`;
+            document.getElementById('modal-title').textContent = topic.title;
+            document.getElementById('modal-img').src = topic.image;
+
+            document.getElementById('modal-prev-btn').disabled = id === 1;
+            document.getElementById('modal-next-btn').disabled = id === COURSE_TOPICS.length;
+
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <!-- 1. Теория для изучения и конспектирования -->
+                <section class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-blue-50 text-appleBlue font-bold text-xs flex items-center justify-center">1</span>
+                        <h3 class="text-lg sm:text-xl font-semibold text-appleText">Теория для изучения и конспектирования</h3>
+                    </div>
+                    <div class="space-y-3.5 text-sm sm:text-base text-appleText/90 leading-relaxed bg-appleSurface/60 rounded-[22px] p-5 sm:p-7 border border-black/[0.06]">
+                        ${topic.theory.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                </section>
+
+                <!-- 2. Карточки «Запомни к экзамену» -->
+                <section class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 font-bold text-xs flex items-center justify-center">2</span>
+                        <h3 class="text-lg sm:text-xl font-semibold text-appleText">Запомни к экзамену</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${topic.remember.map(item => `
+                            <div class="bg-appleSurface rounded-2xl p-5 border border-black/[0.06]">
+                                <div class="text-xs font-bold uppercase tracking-wider text-appleBlue mb-1.5">${item.term}</div>
+                                <p class="text-xs sm:text-sm text-appleText leading-relaxed">${item.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- 3. Практическое задание для студента -->
+                <section class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 font-bold text-xs flex items-center justify-center">3</span>
+                        <h3 class="text-lg sm:text-xl font-semibold text-appleText">Практическое задание (кейс для отработки)</h3>
+                    </div>
+                    <div class="bg-white rounded-[22px] p-5 sm:p-6 border border-black/[0.08] shadow-apple-sm space-y-4">
+                        <p class="text-sm text-appleText leading-relaxed">${topic.practice.task}</p>
+                        <div>
+                            <button onclick="togglePracticeSolution()" id="toggle-sol-btn" class="px-4 py-2 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-xs font-semibold text-appleBlue border border-black/[0.06] transition-colors">
+                                Показать образец решения / подсказку
+                            </button>
+                            <div id="practice-solution-box" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+                                ${topic.practice.solution}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Мини-тест самопроверки -->
+                <section class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 font-bold text-xs flex items-center justify-center">4</span>
+                        <h3 class="text-lg sm:text-xl font-semibold text-appleText">Мини-тест самопроверки</h3>
+                    </div>
+                    <div class="space-y-4">
+                        ${topic.quiz.map((qItem, qIdx) => `
+                            <div class="bg-appleSurface rounded-[22px] p-5 sm:p-6 border border-black/[0.06]" id="quiz-card-${qIdx}">
+                                <p class="text-sm font-semibold text-appleText mb-3">${qIdx + 1}. ${qItem.q}</p>
+                                <div class="space-y-2">
+                                    ${qItem.options.map((opt, oIdx) => `
+                                        <button 
+                                            onclick="checkQuizAnswer(${topic.id}, ${qIdx}, ${oIdx})"
+                                            id="quiz-opt-${qIdx}-${oIdx}"
+                                            class="w-full text-left px-4 py-3 rounded-xl bg-white hover:bg-blue-50/50 border border-black/[0.08] text-xs sm:text-sm text-appleText transition-all"
+                                        >
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div id="quiz-feedback-${qIdx}" class="hidden mt-3 p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- Нижняя панель отметки изучения -->
+                <div class="pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button 
+                        onclick="toggleLessonComplete(${topic.id})" 
+                        id="complete-lesson-btn"
+                        class="w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-medium transition-all ${isDone ? 'bg-emerald-600 text-white' : 'bg-appleBlue hover:bg-appleBlueHover text-white'}"
+                    >
+                        ${isDone ? '✓ Тема отмечена как выученная' : 'Отметить тему как выученную'}
+                    </button>
+
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button onclick="switchModalLesson(-1)" ${id === 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-xs font-medium text-appleText disabled:opacity-35">
+                            ← Предыдущая тема
+                        </button>
+                        <button onclick="switchModalLesson(1)" ${id === COURSE_TOPICS.length ? 'disabled' : ''} class="px-4 py-2.5 rounded-full bg-appleSurface hover:bg-appleSurfaceHover text-xs font-medium text-appleText disabled:opacity-35">
+                            Следующая тема →
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('lesson-modal');
+            modal.classList.remove('hidden');
+            modal.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function togglePracticeSolution() {
+            const box = document.getElementById('practice-solution-box');
+            const btn = document.getElementById('toggle-sol-btn');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Скрыть образец решения' : 'Показать образец решения / подсказку';
+        }
+
+        function checkQuizAnswer(topicId, qIdx, selectedIdx) {
+            const topic = COURSE_TOPICS.find(t => t.id === topicId);
+            const qItem = topic.quiz[qIdx];
+            const feedback = document.getElementById(`quiz-feedback-${qIdx}`);
+
+            qItem.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${qIdx}-${idx}`);
+                btn.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'bg-red-50', 'border-red-400', 'text-red-900');
+                if (idx === qItem.correct) {
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-medium');
+                } else if (idx === selectedIdx && selectedIdx !== qItem.correct) {
+                    btn.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+                }
+            });
+
+            const isRight = selectedIdx === qItem.correct;
+            feedback.classList.remove('hidden', 'bg-emerald-100/70', 'text-emerald-900', 'bg-amber-100/70', 'text-amber-950');
+            if (isRight) {
+                feedback.classList.add('bg-emerald-100/70', 'text-emerald-900');
+                feedback.innerHTML = `<b>Верно!</b> ${qItem.explanation}`;
+            } else {
+                feedback.classList.add('bg-amber-100/70', 'text-amber-950');
+                feedback.innerHTML = `<b>Обрати внимание:</b> ${qItem.explanation}`;
+            }
+        }
+
+        function toggleLessonComplete(topicId) {
+            const idx = appState.completedLessons.indexOf(topicId);
+            if (idx === -1) {
+                appState.completedLessons.push(topicId);
+            } else {
+                appState.completedLessons.splice(idx, 1);
+            }
+            localStorage.setItem('std_completed_lessons', JSON.stringify(appState.completedLessons));
+            updateProgressUI();
+            renderTopicsGrid();
+
+            const btn = document.getElementById('complete-lesson-btn');
+            const isDone = appState.completedLessons.includes(topicId);
+            if (btn) {
+                btn.className = `w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-medium transition-all ${isDone ? 'bg-emerald-600 text-white' : 'bg-appleBlue hover:bg-appleBlueHover text-white'}`;
+                btn.textContent = isDone ? '✓ Тема отмечена как выученная' : 'Отметить тему как выученную';
+            }
+        }
+
+        function switchModalLesson(delta) {
+            const next = appState.activeModalId + delta;
+            if (next >= 1 && next <= COURSE_TOPICS.length) {
+                openTopicModal(next);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('lesson-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // =========================================================================
+        // 7. ШПАРГАЛКА К ЭКЗАМЕНУ
+        // =========================================================================
+        function renderCheatTab(tabKey) {
+            document.querySelectorAll('.cheat-tab').forEach(btn => {
+                const active = btn.dataset.cheat === tabKey;
+                btn.className = active
+                    ? 'cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white text-appleText shadow-apple-sm transition-all'
+                    : 'cheat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-appleSecondary hover:text-appleText transition-all';
+            });
+            document.getElementById('cheatsheet-content').innerHTML = CHEATSHEETS[tabKey];
+        }
+
+        // =========================================================================
+        // 8. ТРЕНАЖЁР 35 ВОПРОСОВ К ЗАЧЁТУ
+        // =========================================================================
+        function renderExamTrainer() {
+            const container = document.getElementById('exam-accordion');
+            const q = appState.examSearch.trim().toLowerCase();
+
+            const knownTotal = Object.values(appState.examStatus).filter(v => v === 'known').length;
+            document.getElementById('exam-known-count').textContent = knownTotal;
+
+            const filtered = EXAM_QA.map((item, idx) => ({ num: idx + 1, ...item }))
+                .filter(item => {
+                    const st = appState.examStatus[item.num] || 'none';
+                    const matchStatus = appState.examFilter === 'all' ||
+                        (appState.examFilter === 'known' && st === 'known') ||
+                        (appState.examFilter === 'repeat' && st !== 'known');
+                    const matchQuery = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+                    return matchStatus && matchQuery;
+                });
+
+            container.innerHTML = filtered.map(item => {
+                const st = appState.examStatus[item.num] || 'none';
+                return `
+                    <div class="bg-appleSurface rounded-2xl border ${st === 'known' ? 'border-emerald-300 bg-emerald-50/30' : 'border-black/[0.06]'} overflow-hidden transition-all">
+                        <div class="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleExamAnswer(${item.num})">
+                            <div class="flex items-start gap-3">
+                                <span class="font-mono text-xs font-bold text-appleBlue bg-white px-2.5 py-1 rounded-lg border border-black/[0.06] shrink-0">
+                                    ${item.num}
+                                </span>
+                                <span class="text-sm font-medium text-appleText leading-snug">${item.q}</span>
+                            </div>
+                            <span class="text-xs font-medium text-appleBlue shrink-0">Ответ ↓</span>
+                        </div>
+                        <div id="exam-ans-${item.num}" class="hidden px-5 pb-5 pt-1 border-t border-black/[0.05] bg-white">
+                            <p class="text-xs sm:text-sm text-appleSecondary leading-relaxed mt-3 mb-4">${item.a}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="setQuestionStatus(${item.num}, 'known')" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${st === 'known' ? 'bg-emerald-600 text-white' : 'bg-appleSurface text-appleText hover:bg-emerald-50'}">
+                                    ✓ Знаю
+                                </button>
+                                <button onclick="setQuestionStatus(${item.num}, 'repeat')" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${st === 'repeat' ? 'bg-amber-500 text-white' : 'bg-appleSurface text-appleText hover:bg-amber-50'}">
+                                    ↻ Повторить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleExamAnswer(num) {
+            const el = document.getElementById(`exam-ans-${num}`);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function setQuestionStatus(num, status) {
+            appState.examStatus[num] = status;
+            localStorage.setItem('std_exam_status', JSON.stringify(appState.examStatus));
+            renderExamTrainer();
+            const el = document.getElementById(`exam-ans-${num}`);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function setExamStatusFilter(filter) {
+            appState.examFilter = filter;
+            document.querySelectorAll('.ef-btn').forEach(btn => {
+                const active = btn.dataset.ef === filter;
+                btn.className = active
+                    ? 'ef-btn px-4 py-2 rounded-full text-xs font-medium bg-appleText text-white'
+                    : 'ef-btn px-4 py-2 rounded-full text-xs font-medium bg-appleSurface text-appleSecondary border border-black/[0.06]';
+            });
+            renderExamTrainer();
+        }
+
+        function filterExamList(val) {
+            appState.examSearch = val;
+            renderExamTrainer();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+            renderTopicsGrid();
+            renderCheatTab('laws');
+            renderExamTrainer();
+        });
+    </script>
+</body>
+</html>
